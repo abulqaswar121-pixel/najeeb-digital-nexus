@@ -14,3 +14,7 @@
 - [x] Fix and verify self-referencing search and shared-link addresses on every page.
 - [x] Verify legal pages have one main heading and fix skipped journey heading.
 - [x] Repair and validate sitemap XML without changing its page list.
+
+## Page share pictures
+- [ ] Create five clear, branded pictures for Home, Services, Case Studies, Talent Network and Contact.
+- [ ] Give each page its own share picture and check the served page details.
