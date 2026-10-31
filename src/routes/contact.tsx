@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AppShell, useAppShell } from "../components/layout/AppShell";
 import { ContactView } from "../components/public/ContactView";
+import { shareImageMeta } from "@/lib/shareImages";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -14,6 +15,7 @@ export const Route = createFileRoute("/contact")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      ...shareImageMeta("contact", "Contact NDH Agency — have a project in mind? Let’s talk."),
       { title: "Contact | NDH Agency" },
       {
         name: "description",

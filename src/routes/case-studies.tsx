@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AppShell, useAppShell } from "../components/layout/AppShell";
 import { CaseStudyPreview } from "../components/directions/views/CaseStudyPreview";
+import { shareImageMeta } from "@/lib/shareImages";
 
 export const Route = createFileRoute("/case-studies")({
   head: () => ({
@@ -15,6 +16,7 @@ export const Route = createFileRoute("/case-studies")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      ...shareImageMeta("caseStudies", "NDH Agency case studies — see what we’ve built, featuring SchoolDesk."),
       { title: "Case Studies | NDH Agency" },
       {
         name: "description",

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import heroImage from "@/assets/ndh-agency-hero.webp";
+import heroImage from "@/assets/share-home-photo.jpg";
 
 import { useCurrencyLanguage } from "../../../lib/currencyLanguageStore";
 import { useCaseStudies } from "../../../lib/databaseStore";
@@ -83,8 +83,8 @@ export const HomepagePreview: React.FC<HomepagePreviewProps> = ({
           src={heroImage}
           alt=""
           aria-hidden="true"
-          width={1600}
-          height={853}
+          width={1200}
+          height={630}
           fetchPriority="high"
           decoding="async"
           className="ndh-home-hero-image"
