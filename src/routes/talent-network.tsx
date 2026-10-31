@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AppShell, useAppShell } from "../components/layout/AppShell";
 import { TalentNetworkView } from "../components/public/TalentNetworkView";
+import { shareImageMeta } from "@/lib/shareImages";
 
 export const Route = createFileRoute("/talent-network")({
   head: () => ({
@@ -10,14 +11,15 @@ export const Route = createFileRoute("/talent-network")({
       { property: "og:title", content: "Talent Network | NDH Agency" },
       {
         property: "og:description",
-        content: "The NDH Sovereign Talent Network -- tiers, vetting, and how to apply.",
+        content: "Developers, designers and writers: explore the NDH Agency talent network and apply to join.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      ...shareImageMeta("talentNetwork", "NDH Agency talent network — good work starts with good people."),
       { title: "Talent Network | NDH Agency" },
       {
         name: "description",
-        content: "The NDH Sovereign Talent Network -- tiers, vetting, and how to apply.",
+        content: "Developers, designers and writers: explore the NDH Agency talent network and apply to join.",
       },
     ],
   }),
