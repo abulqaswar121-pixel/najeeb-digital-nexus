@@ -16,5 +16,6 @@
 - [x] Repair and validate sitemap XML without changing its page list.
 
 ## Page share pictures
-- [ ] Create five clear, branded pictures for Home, Services, Case Studies, Talent Network and Contact.
-- [ ] Give each page its own share picture and check the served page details.
+- [x] Create five clear, branded pictures for Home, Services, Case Studies, Talent Network and Contact.
+- [x] Give each page its own share picture and check the served page details (unique JPEGs, matching Open Graph/Twitter URLs, 1200×630, under 200 KB).
+- Existing homepage/footer tests still expect the pre-Arena layout; 11 failures are unrelated to the share pictures and need a separate test refresh.
