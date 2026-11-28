@@ -8,7 +8,9 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import type { ErrorComponentProps } from "@tanstack/react-router";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
+
+import { AppExperience } from "@/components/pwa/AppExperience";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -226,6 +228,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { name: "theme-color", content: "#0A1A30" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-title", content: "NDH Agency" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
       { name: "format-detection", content: "telephone=no" },
     ],
@@ -234,7 +237,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", sizes: "any" },
+      { rel: "icon", href: "/icons/favicon-64.png", type: "image/png", sizes: "64x64" },
       { rel: "icon", href: "/icons/icon-192.png", type: "image/png", sizes: "192x192" },
       { rel: "apple-touch-icon", href: "/icons/apple-touch-icon.png" },
       { rel: "manifest", href: "/manifest.webmanifest" },
@@ -261,37 +264,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
-function OfflineStatus() {
-  const [isOnline, setIsOnline] = useState(true);
-
-  useEffect(() => {
-    setIsOnline(navigator.onLine);
-    const online = () => setIsOnline(true);
-    const offline = () => setIsOnline(false);
-    window.addEventListener("online", online);
-    window.addEventListener("offline", offline);
-    if ("serviceWorker" in navigator) {
-      void navigator.serviceWorker.register("/sw.js").catch((error: unknown) => {
-        console.warn("NDH offline support could not be registered", error);
-      });
-    }
-    return () => {
-      window.removeEventListener("online", online);
-      window.removeEventListener("offline", offline);
-    };
-  }, []);
-
-  if (isOnline) return null;
-  return (
-    <aside role="status" className="fixed inset-x-0 bottom-0 z-[100] border-t border-cyan-300/30 bg-[#0A1A30] px-4 py-4 text-sm text-white shadow-2xl">
-      <div className="mx-auto max-w-5xl">
-        <strong className="font-display text-base">You are currently offline.</strong>
-        <p className="mt-1 text-white/80">Your saved project information is preserved. You can still reach us directly on <a className="font-bold text-cyan-300 underline" href="https://wa.me/2349029932794">WhatsApp (+234 902 993 2794)</a> or <a className="font-bold text-cyan-300 underline" href="mailto:hello@ndh.com.ng">email (hello@ndh.com.ng)</a>.</p>
-      </div>
-    </aside>
-  );
-}
-
 function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className="scroll-smooth">
@@ -300,7 +272,6 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body className="bg-background text-foreground font-sans antialiased">
         {children}
-        <OfflineStatus />
         <Scripts />
       </body>
     </html>
@@ -313,6 +284,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <Outlet />
+      <AppExperience />
     </QueryClientProvider>
   );
 }

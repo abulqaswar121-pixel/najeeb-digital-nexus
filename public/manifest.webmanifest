@@ -1,13 +1,13 @@
 {
-  "name": "NDH Agency — Managed Digital Services Bureau",
+  "name": "NDH Agency",
   "short_name": "NDH Agency",
   "description": "NDH Agency client, project manager, talent, and admin workspace.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#F1F4FA",
+  "background_color": "#0A1A30",
   "theme_color": "#0A1A30",
-  "orientation": "portrait-primary",
+  "orientation": "any",
   "icons": [
     {
       "src": "/icons/icon-192.png",

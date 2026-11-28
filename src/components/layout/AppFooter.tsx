@@ -16,7 +16,6 @@ import { MainNavView } from "./navViews";
 import { BrandLogo } from "../brand/BrandLogo";
 import { useCurrencyLanguage } from "../../lib/currencyLanguageStore";
 import { useAuth, openAuthModal } from "../../lib/authStore";
-import { InstallAppButton } from "./InstallAppButton";
 
 interface AppFooterProps {
   onSelectView: (view: MainNavView) => void;
@@ -72,7 +71,12 @@ export const AppFooter: React.FC<AppFooterProps> = ({
               </div>
               <div className="flex items-center gap-2">
                 <MessageCircle className="text-brand-soft h-3.5 w-3.5 shrink-0" />
-                <a href="https://wa.me/2349029932794" target="_blank" rel="noopener noreferrer" className="hover:text-foreground">
+                <a
+                  href="https://wa.me/2349029932794"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-foreground"
+                >
                   Chat on WhatsApp
                 </a>
               </div>
@@ -88,7 +92,6 @@ export const AppFooter: React.FC<AppFooterProps> = ({
                   abunnajeeh7@gmail.com
                 </a>
               </div>
-              <InstallAppButton />
               <div className="flex items-center gap-3 pt-1">
                 <a
                   href="https://www.facebook.com/share/1Be6HN8zjS/"

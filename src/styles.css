@@ -1689,7 +1689,17 @@ section.gw-band {
   &.border-eco-cyan\/25 {
     border-color: var(--portal-line) !important;
   }
-  &.text-white:not([class*="bg-eco-electric"], [class*="bg-primary"], [class*="bg-emerald"], [class*="bg-rose"], [class*="bg-red"], [class*="bg-amber"], [class*="bg-violet"], [class*="bg-blue"], [class*="bg-gradient"]),
+  &.text-white:not(
+      [class*="bg-eco-electric"],
+      [class*="bg-primary"],
+      [class*="bg-emerald"],
+      [class*="bg-rose"],
+      [class*="bg-red"],
+      [class*="bg-amber"],
+      [class*="bg-violet"],
+      [class*="bg-blue"],
+      [class*="bg-gradient"]
+    ),
   &.text-slate-100,
   &.text-slate-200 {
     color: var(--portal-ink) !important;
@@ -1735,4 +1745,117 @@ body {
 }
 .skiptranslate iframe {
   display: none !important;
+}
+
+/* App chrome stays separate from the page and portal themes. */
+:root {
+  --app-launch-ink: #ffffff;
+  --app-launch-muted: #c4d0eb;
+  --app-logo-glow: 0 0 32px rgb(34 211 238 / 0.28);
+}
+.ndh-app-launch {
+  position: fixed;
+  inset: 0;
+  z-index: 160;
+  display: grid;
+  place-content: center;
+  gap: 20px;
+  text-align: center;
+  background: var(--color-eco-dark);
+  color: var(--app-launch-ink);
+  transition:
+    opacity 0.35s ease,
+    visibility 0.35s ease;
+}
+.ndh-app-launch[data-leaving="true"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.ndh-app-launch img {
+  width: 104px;
+  height: 104px;
+  margin: auto;
+  border-radius: 22px;
+  box-shadow: var(--app-logo-glow);
+  animation: ndh-logo-breathe 1.4s ease-in-out infinite alternate;
+}
+.ndh-app-launch small {
+  color: var(--app-launch-muted);
+  font-size: 12px;
+}
+.ndh-app-launch strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 30px;
+  margin-top: 6px;
+}
+.ndh-app-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 3px;
+  z-index: 170;
+  overflow: hidden;
+}
+.ndh-app-progress::after {
+  content: "";
+  display: block;
+  height: 100%;
+  width: 38%;
+  background: var(--color-eco-electric);
+  animation: ndh-loading 1s ease-in-out infinite;
+}
+.ndh-connection-notice {
+  position: fixed;
+  inset: max(10px, env(safe-area-inset-top)) 12px auto;
+  z-index: 150;
+  margin-inline: auto;
+  max-width: 760px;
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease;
+}
+.ndh-connection-notice[data-leaving="true"] {
+  transform: translateY(-130%);
+  opacity: 0;
+  pointer-events: none;
+}
+.ndh-connection-notice[data-leaving="false"] {
+  animation: ndh-notice-in 0.25s ease;
+}
+@keyframes ndh-notice-in {
+  from {
+    transform: translateY(-130%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes ndh-loading {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(370%);
+  }
+}
+@keyframes ndh-logo-breathe {
+  from {
+    filter: brightness(1);
+  }
+  to {
+    filter: brightness(1.16);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ndh-app-launch img,
+  .ndh-app-progress::after {
+    animation: none;
+  }
+  .ndh-connection-notice,
+  .ndh-app-launch {
+    transition: none;
+  }
 }

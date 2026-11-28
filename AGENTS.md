@@ -19,8 +19,9 @@
   removed at the client's request.
 - **Agency-only header nav.** Services, Case Studies, How It Works, Talent
   Network, Insights, Contact + the "Start a Project" CTA. Nothing else.
-- **No floating install UI.** There is no PWA install button or modal;
-  `public/manifest.webmanifest` remains for browser-initiated installs.
+- **PWA boundary.** Use one guarded registrar and vite-plugin-pwa generateSW with dist/client output; never register in preview, dev or iframes, so saved files cannot break the editor.
+- **Offline privacy.** Cache only allowlisted public HTML and static files; never account, API, payment or project responses, so private data stays out of offline storage.
+- **Offline game.** Keep the color game as precached static source under public/pwa, with one shared score engine, so it opens without account access or internet.
 - **Design system.** Follow the Precision Gateway system documented in
   README ("Design system"). Alternate the navy/porcelain/white band rhythm —
   this project is intentionally _not_ an all-dark theme.

@@ -1,0 +1,139 @@
+:root {
+  --navy: #0a1a30;
+  --paper: #ffffff;
+  --ink: #14213d;
+  --muted: #5b6782;
+  --line: #d9e1ef;
+  --cyan: #22d3ee;
+  --violet: #a78bfa;
+  --green: #34d399;
+  --gold: #fbbf24;
+  --glow: 0 0 30px #22d3ee33;
+}
+* {
+  box-sizing: border-box;
+  letter-spacing: 0;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+}
+header {
+  background: var(--navy);
+  color: var(--paper);
+  padding: 24px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+header img {
+  width: 60px;
+  height: 60px;
+  box-shadow: var(--glow);
+  border-radius: 12px;
+}
+header small {
+  display: block;
+  font-size: 10px;
+}
+header strong {
+  font-size: 22px;
+}
+main {
+  max-width: 480px;
+  margin: auto;
+  padding: 28px 24px;
+  text-align: center;
+}
+h1 {
+  font-size: 28px;
+  margin: 0 0 8px;
+}
+p {
+  color: var(--muted);
+}
+.stats {
+  display: flex;
+  justify-content: space-between;
+  border-block: 1px solid var(--line);
+  padding: 14px 0;
+  margin: 24px 0;
+}
+.stats span {
+  font-size: 13px;
+}
+.stats strong {
+  display: block;
+  font-size: 24px;
+}
+.target {
+  width: 150px;
+  height: 150px;
+  border-radius: 8px;
+  margin: 24px auto;
+}
+#choices {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+button {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 12px 20px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--navy);
+  color: var(--paper);
+}
+button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.swatch {
+  aspect-ratio: 1;
+  padding: 0;
+  border: 2px solid var(--line);
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+.color-cyan {
+  background: var(--cyan);
+}
+.color-violet {
+  background: var(--violet);
+}
+.color-green {
+  background: var(--green);
+}
+.color-gold {
+  background: var(--gold);
+}
+#feedback {
+  min-height: 28px;
+}
+.actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+#back {
+  background: var(--paper);
+  color: var(--ink);
+}
+[hidden] {
+  display: none !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .target {
+    transition: background 0.12s;
+  }
+}

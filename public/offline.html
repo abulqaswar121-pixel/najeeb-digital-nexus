@@ -4,20 +4,36 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0A1A30" />
-    <title>Offline · NDH Agency</title>
-    <style>
-      * { box-sizing: border-box; }
-      body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; background: #0A1A30; color: #fff; font: 16px/1.65 system-ui, sans-serif; }
-      main { width: min(100%, 620px); padding: clamp(24px, 6vw, 48px); border: 1px solid #ffffff24; border-radius: 24px; background: #ffffff0a; }
-      h1 { margin: 0 0 12px; font-size: clamp(28px, 6vw, 40px); line-height: 1.1; }
-      p { color: #d8e0ec; }
-      a { color: #67e8f9; overflow-wrap: anywhere; }
-    </style>
+    <meta name="robots" content="noindex" />
+    <meta
+      name="description"
+      content="Play NDH Agency’s quick brand color challenge while you wait for your connection."
+    />
+    <title>Color Match · NDH Agency</title>
+    <link rel="icon" href="/icons/favicon-64.png" />
+    <link rel="stylesheet" href="/pwa/game.css" />
   </head>
   <body>
+    <header>
+      <img src="/icons/icon-192.png" alt="NDH Open Gateway Agency logo" />
+      <div><small>NAJEEB DIGITAL HUB</small><strong>NDH AGENCY</strong></div>
+    </header>
     <main>
-      <h1>You are currently offline.</h1>
-      <p>Your saved project information is preserved. You can still reach us directly on <a href="https://wa.me/2349029932794">WhatsApp (+234 902 993 2794)</a> or <a href="mailto:hello@ndh.com.ng">email (hello@ndh.com.ng)</a>.</p>
+      <p id="connection" role="status">You’re offline • Showing saved data</p>
+      <h1>Brand Color Match</h1>
+      <p>Match the color. Beat your best in 30 seconds.</p>
+      <div class="stats">
+        <span>Score<strong id="score">0</strong></span
+        ><span>Best<strong id="best">0</strong></span
+        ><span>Seconds<strong id="clock">30</strong></span>
+      </div>
+      <div id="target" class="target" role="img" aria-label="Target color"></div>
+      <div id="choices" aria-label="Color choices"></div>
+      <p id="feedback" role="status">Ready for a quick challenge?</p>
+      <div class="actions">
+        <button id="start">Play Game</button><button id="back" hidden>Back to site</button>
+      </div>
     </main>
+    <script type="module" src="/pwa/game.js"></script>
   </body>
 </html>
