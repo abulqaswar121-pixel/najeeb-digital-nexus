@@ -118,7 +118,8 @@ export const ClientPortal: React.FC<ClientPortalProps> = ({ onOpenBriefWizard })
     : user?.organizationName || "Your Workspace";
   const displayUserName =
     user?.fullName || (isDemoWorkspace ? currentOrg.primaryContact.name : "there");
-  const myLatestBrief = myBriefs.length > 0 ? myBriefs[myBriefs.length - 1]! : null;
+  // /briefs/mine preserves the collection's newest-first insertion order.
+  const myLatestBrief = myBriefs[0] ?? null;
 
   // Real two-way chat + milestones for the client's own project, saved on
   // the server so the PM sees them in the PM portal (and vice versa).
