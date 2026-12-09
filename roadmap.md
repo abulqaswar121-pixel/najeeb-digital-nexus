@@ -4,7 +4,7 @@
 - [x] Restore the four-step process and ₦150k / ₦400k / ₦950k starting prices.
 - [x] Add verified client logos and correct ShopOS names and live links.
 - [x] Run all 106 tests and check the homepage, logos and prices on phone and desktop.
-- [ ] Replace the SchoolOS link when the user supplies its full working website address.
+- [x] Replace every SchoolOS link with the confirmed working address: https://schoolos.ndhnet.com.
 - [x] Project request creates the client account and opens their portal.
 - [x] Pop-up windows fit every screen with all edges visible.
 - [x] All four portals use a clean white look; dark only in the top bar and footer.

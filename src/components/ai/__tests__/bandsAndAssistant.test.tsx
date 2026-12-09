@@ -57,7 +57,7 @@ describe("NDH Agency studio homepage", () => {
     expect(liveLinks).toEqual([
       "https://export.hagueco.com/",
       "https://hagueco.com/",
-      "https://schoolos.ndhnet.app/",
+      "https://schoolos.ndhnet.com/",
       "https://shopos.ndhnet.com/",
       "https://farmfund.ndhnet.com/",
       "https://fmie.lovable.app/",

@@ -29,7 +29,7 @@ export const CLIENT_BRANDS = [
     category: "Education software",
     description: "One school system for reports, staff payroll and fee collection.",
     tags: ["Education", "SaaS"],
-    url: "https://schoolos.ndhnet.app",
+    url: "https://schoolos.ndhnet.com",
     logo: ndhLogo,
   },
   {

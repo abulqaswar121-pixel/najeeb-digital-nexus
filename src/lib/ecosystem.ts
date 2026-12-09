@@ -172,9 +172,9 @@ export const SUBSIDIARIES: Subsidiary[] = [
     accent: "cyan",
     state: "live",
     categories: ["infrastructure"],
-    domain: "schoolos.ndhnet.app",
+    domain: "schoolos.ndhnet.com",
     previewUrl: null,
-    href: "https://schoolos.ndhnet.app",
+    href: "https://schoolos.ndhnet.com",
     external: true,
   },
   {

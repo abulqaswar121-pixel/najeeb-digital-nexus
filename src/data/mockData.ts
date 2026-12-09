@@ -704,7 +704,7 @@ export const LIVE_CLIENT_PLATFORMS = [
     description:
       "School operating system for terminal report cards, staff payroll, and fee collection.",
     tags: ["Education", "SaaS"],
-    url: "https://schoolos.ndhnet.app",
+    url: "https://schoolos.ndhnet.com",
   },
   {
     name: "NDH ShopOS",
@@ -968,7 +968,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     id: "cs-006",
     slug: "ndh-schoolos-reports-payroll-fees-platform",
-    liveUrl: "https://schoolos.ndhnet.app",
+    liveUrl: "https://schoolos.ndhnet.com",
     liveUrlLabel: "NDH SchoolOS",
     title: "NDH SchoolOS: Reports, Payroll & Fees Platform",
     clientName: "NDH SchoolOS",
