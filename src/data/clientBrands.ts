@@ -5,8 +5,10 @@ import shoposLogo from "@/assets/clients/shopos.png.asset.json";
 import farmfundLogo from "@/assets/clients/farmfund.png.asset.json";
 import fmieLogo from "@/assets/clients/fmie.png.asset.json";
 import suregradeLogo from "@/assets/clients/suregrade.png.asset.json";
+import miftahSchoolLogo from "@/assets/clients/miftah-al-arabiyyah-school.jpg.asset.json";
+import storymintaLogo from "@/assets/clients/storyminta.png.asset.json";
 
-/** Live client platforms and their real brand marks, taken from each public site. */
+/** Real client projects and their supplied or public brand marks. */
 export const CLIENT_BRANDS = [
   {
     name: "Hague Export",
@@ -63,5 +65,21 @@ export const CLIENT_BRANDS = [
     tags: ["Consultancy", "Student intake"],
     url: "https://suregrade.name.ng",
     logo: suregradeLogo,
+  },
+  {
+    name: "Miftah al-Arabiyyah",
+    category: "Arabic curriculum",
+    description: "An Arabic book series created for Markazus-Salaf school.",
+    tags: ["Education", "Books"],
+    url: "https://agency.ndhnet.com/case-studies",
+    logo: miftahSchoolLogo,
+  },
+  {
+    name: "StoryMinta",
+    category: "Stories and publishing",
+    description: "A digital story series with a clear writing plan and matching episode covers.",
+    tags: ["Stories", "Cover design"],
+    url: "https://storyminta.com",
+    logo: storymintaLogo,
   },
 ] as const;

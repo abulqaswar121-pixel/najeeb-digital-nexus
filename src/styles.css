@@ -1393,7 +1393,7 @@ section.gw-band {
 }
 
 .gw-marquee-slow .gw-marquee-track {
-  animation-duration: 60s;
+  animation-duration: 32s;
 }
 
 .gw-marquee:hover .gw-marquee-track {

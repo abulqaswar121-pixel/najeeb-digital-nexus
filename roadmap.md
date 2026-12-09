@@ -1,5 +1,9 @@
 # Current work
 
+- [x] Restore Miftah al-Arabiyyah with the uploaded school logo.
+- [x] Restore StoryMinta with its real online logo.
+- [ ] Make the client logo bar move faster and verify the homepage on phone and desktop.
+
 - [x] Shorten the homepage: remove repeated guarantees, portfolio and final sales banner.
 - [x] Restore the four-step process and ₦150k / ₦400k / ₦950k starting prices.
 - [x] Add verified client logos and correct ShopOS names and live links.

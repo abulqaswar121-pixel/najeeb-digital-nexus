@@ -64,6 +64,21 @@ describe("NDH Agency studio homepage", () => {
     ]);
   });
 
+  it("restores Miftah al-Arabiyyah and StoryMinta in the moving client bar", () => {
+    renderHome();
+    const marquee = screen.getByRole("region", { name: "Real Clients We've Delivered For" });
+    const restoredBrands = [
+      ["Miftah al-Arabiyyah", "https://agency.ndhnet.com/case-studies"],
+      ["StoryMinta", "https://storyminta.com"],
+    ] as const;
+
+    for (const [name, url] of restoredBrands) {
+      const links = within(marquee).getAllByRole("link", { name: new RegExp(name) });
+      expect(links).toHaveLength(2);
+      for (const link of links) expect(link).toHaveAttribute("href", url);
+    }
+  });
+
   it("switches the pricing cards between naira and dollars", () => {
     renderHome();
     expect(screen.getByText("From ₦150,000")).toBeInTheDocument();
