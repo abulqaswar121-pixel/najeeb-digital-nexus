@@ -146,9 +146,9 @@ export const SUBSIDIARIES: Subsidiary[] = [
     accent: "emerald",
     state: "live",
     categories: ["agriculture"],
-    domain: "fund.ndhnet.com",
+    domain: "farmfund.ndhnet.com",
     previewUrl: null,
-    href: "https://fund.ndhnet.com",
+    href: "https://farmfund.ndhnet.com",
     external: true,
   },
   {
@@ -220,10 +220,7 @@ export const LIVE_SUBSIDIARY_COUNT = SUBSIDIARIES.filter((s) => s.state === "liv
 
 export const COMING_SUBSIDIARY_COUNT = SUBSIDIARIES.filter((s) => s.state === "coming").length;
 
-/** A destination is only actionable when the business is available.
- * AgriCapital retains the previously supplied deployment link until the owner
- * confirms its renamed domain. Do not fabricate agricapital.ndh.com.ng.
- */
+/** A destination is only actionable when the business is available. */
 export function subsidiaryHref(subsidiary: Subsidiary): string {
   return subsidiary.state === "coming" ? "" : subsidiary.href;
 }

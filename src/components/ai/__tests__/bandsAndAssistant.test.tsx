@@ -24,11 +24,11 @@ describe("NDH Agency studio homepage", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       "Custom Websites, Brand Systems, and Full-Stack Software Engineered for Growth.",
     );
-    expect(screen.getByText(/production-grade web applications.*worldwide/i)).toBeInTheDocument();
+    expect(screen.getByText(/web apps, company platforms.*worldwide/i)).toBeInTheDocument();
     expect(screen.getByText("Dedicated PM")).toBeInTheDocument();
     expect(screen.getByText("100% Code Ownership")).toBeInTheDocument();
     expect(screen.getByText("GMT+1 Global Timezone Overlap")).toBeInTheDocument();
-    expect(screen.getByText("Milestone Escrow")).toBeInTheDocument();
+    expect(screen.getByText("Milestone Payments")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /start a project/i })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /chat on whatsapp/i })).toHaveAttribute(
       "href",
@@ -45,7 +45,8 @@ describe("NDH Agency studio homepage", () => {
       "Full-Stack Web Apps & SaaS MVPs",
       "Brand Identity & UI/UX Design",
       "Practical AI & Workflow Automation",
-    ]) expect(container.textContent).toContain(title);
+    ])
+      expect(container.textContent).toContain(title);
   });
 
   it("shows the selected live production platforms", () => {
@@ -54,62 +55,49 @@ describe("NDH Agency studio homepage", () => {
     expect(work.querySelectorAll("article")).toHaveLength(6);
     const liveLinks = [...work.querySelectorAll<HTMLAnchorElement>("a")].map((link) => link.href);
     expect(liveLinks).toEqual([
-      "https://export.hague.com/",
+      "https://export.hagueco.com/",
       "https://hagueco.com/",
       "https://schoolos.ndhnet.app/",
       "https://shopos.ndhnet.com/",
-      "https://fund.ndhnet.com/",
+      "https://farmfund.ndhnet.com/",
       "https://fmie.lovable.app/",
     ]);
   });
 
   it("switches the pricing cards between naira and dollars", () => {
     renderHome();
-    expect(screen.getByText("From ₦250,000")).toBeInTheDocument();
+    expect(screen.getByText("From ₦150,000")).toBeInTheDocument();
+    expect(screen.getByText("From ₦400,000")).toBeInTheDocument();
+    expect(screen.getByText("From ₦950,000+")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "$ USD" }));
-    expect(screen.getByText("From $250")).toBeInTheDocument();
-    expect(screen.getByText("From $650")).toBeInTheDocument();
-    expect(screen.getByText("From $1,400+")).toBeInTheDocument();
-    expect(screen.getByText("Exact quotes are confirmed in writing before work begins.")).toBeInTheDocument();
+    expect(screen.getByText("From $150")).toBeInTheDocument();
+    expect(screen.getByText("From $400")).toBeInTheDocument();
+    expect(screen.getByText("From $950+")).toBeInTheDocument();
+    expect(
+      screen.getByText("Exact quotes are confirmed in writing before work begins."),
+    ).toBeInTheDocument();
   });
 
   it("provides a quote form and a WhatsApp link prefilled with entered project details", () => {
     renderHome();
     fireEvent.change(screen.getByLabelText("Full Name"), { target: { value: "Ada Example" } });
-    fireEvent.change(screen.getByLabelText("Project Brief"), { target: { value: "Build a booking platform" } });
+    fireEvent.change(screen.getByLabelText("Project Brief"), {
+      target: { value: "Build a booking platform" },
+    });
     const whatsapp = screen.getByRole("link", { name: /send via whatsapp/i });
     expect(whatsapp.getAttribute("href")).toContain("wa.me/2349029932794?text=");
     expect(decodeURIComponent(whatsapp.getAttribute("href")!)).toContain("Ada Example");
-    expect(decodeURIComponent(whatsapp.getAttribute("href")!)).toContain("Build a booking platform");
+    expect(decodeURIComponent(whatsapp.getAttribute("href")!)).toContain(
+      "Build a booking platform",
+    );
     expect(screen.getByRole("button", { name: /submit quote request/i })).toBeInTheDocument();
   });
 
-  it("keeps the homepage client case-study and testimonial band", () => {
-    const { container } = renderHome();
-    expect(container.querySelector("#case-studies")).not.toBeNull();
-    expect(container.textContent).toContain("What clients say");
-  });
-});
-
-describe("Verified case studies & client feedback", () => {
-  const renderHome = () =>
-    render(<HomepagePreview onOpenBriefWizard={() => {}} onSelectScreen={() => {}} />);
-
-  it("gives the feedback block its verified-feedback framing and a route to the dossiers", () => {
-    const { container } = renderHome();
-    const band = container.querySelector("#case-studies")!;
-    // Copy that only makes sense once real, approval-recorded quotes exist.
-    expect(band.textContent).toContain("What clients say");
-    expect(band.textContent).toContain("See all our case studies");
-  });
-
-  it("renders fetched dossiers and client quotes once the API responds (e2e covers the loaded DOM)", async () => {
-    // In jsdom the case-study store resolves to [] because there is no backend,
-    // so this asserts the empty-but-honest state rather than a fabricated one.
-    const { container } = renderHome();
-    const figures = container.querySelectorAll("#case-studies figure");
-    const spotlight = container.querySelector("#case-studies article");
-    expect(figures.length + (spotlight ? 1 : 0)).toBe(0);
+  it("keeps a route from the concise portfolio to the full case studies", () => {
+    const onSelectScreen = vi.fn();
+    render(<HomepagePreview onOpenBriefWizard={() => {}} onSelectScreen={onSelectScreen} />);
+    fireEvent.click(screen.getByRole("button", { name: "See all case studies" }));
+    expect(onSelectScreen).toHaveBeenCalledWith("case-study");
   });
 });
 

@@ -61,7 +61,7 @@ const HERO_SLIDES: HeroSlide[] = [
     client: "Miftah al-Arabiyyah Project",
   },
   {
-    id: "ndh-estore",
+    id: "ndh-shopos",
     category: "E-Commerce / SaaS",
     badgeColor: "border-amber-400/40 bg-amber-400/15 text-amber-200",
     title: "A Multi-Vendor Commerce Platform Letting Merchants",
@@ -73,7 +73,7 @@ const HERO_SLIDES: HeroSlide[] = [
     statSubtext: "14-day free trial, no card required to publish a store",
     image: ndhEstoreImg,
     tags: ["Vendor Dashboard", "Multi-Currency Storefronts"],
-    client: "NDH Estore",
+    client: "NDH ShopOS",
   },
   {
     id: "hague-export",

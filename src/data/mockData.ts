@@ -684,20 +684,64 @@ export function calculateRevenueSplit(
 
 /** Production portfolio destinations approved for public linking. */
 export const LIVE_CLIENT_PLATFORMS = [
-  { name: "Hague Export", category: "B2B agro-export marketplace", description: "B2B agro-export marketplace.", tags: ["B2B trade", "Agro-export"], url: "https://export.hague.com" },
-  { name: "Hague Corporation", category: "Global corporate & trade holding", description: "Global corporate and trade holding.", tags: ["Corporate", "Trade"], url: "https://hagueco.com" },
-  { name: "NDH SchoolOS", category: "Education SaaS", description: "School operating system for terminal report cards, staff payroll, and fee collection.", tags: ["Education", "SaaS"], url: "https://schoolos.ndhnet.app" },
-  { name: "NDH ShopOS", category: "Retail technology", description: "Cloud retail engine and multi-currency merchant storefront platform.", tags: ["Commerce", "Multi-currency"], url: "https://shopos.ndhnet.com" },
-  { name: "NDH FarmFund", category: "Agricultural technology", description: "Agricultural investment ledger, farm operations tracking, and cooperative equity platform.", tags: ["Agriculture", "Investment"], url: "https://fund.ndhnet.com" },
-  { name: "FMIE", category: "Industrial engineering", description: "Facilities Management, Industrial Engineering, and technical compliance portal.", tags: ["Facilities", "Compliance"], url: "https://fmie.lovable.app" },
-  { name: "SureGrade", category: "Consultancy & student intake", description: "Consultancy and student intake platform.", tags: ["Consultancy", "Student intake"], url: "https://suregrade.name.ng" },
+  {
+    name: "Hague Export",
+    category: "B2B agro-export marketplace",
+    description: "B2B agro-export marketplace.",
+    tags: ["B2B trade", "Agro-export"],
+    url: "https://export.hagueco.com",
+  },
+  {
+    name: "Hague Corporation",
+    category: "Global corporate & trade holding",
+    description: "Global corporate and trade holding.",
+    tags: ["Corporate", "Trade"],
+    url: "https://hagueco.com",
+  },
+  {
+    name: "NDH SchoolOS",
+    category: "Education SaaS",
+    description:
+      "School operating system for terminal report cards, staff payroll, and fee collection.",
+    tags: ["Education", "SaaS"],
+    url: "https://schoolos.ndhnet.app",
+  },
+  {
+    name: "NDH ShopOS",
+    category: "Retail technology",
+    description: "Cloud retail engine and multi-currency merchant storefront platform.",
+    tags: ["Commerce", "Multi-currency"],
+    url: "https://shopos.ndhnet.com",
+  },
+  {
+    name: "NDH FarmFund",
+    category: "Agricultural technology",
+    description:
+      "Agricultural investment ledger, farm operations tracking, and cooperative equity platform.",
+    tags: ["Agriculture", "Investment"],
+    url: "https://farmfund.ndhnet.com",
+  },
+  {
+    name: "FMIE",
+    category: "Industrial engineering",
+    description: "Facilities Management, Industrial Engineering, and technical compliance portal.",
+    tags: ["Facilities", "Compliance"],
+    url: "https://fmie.lovable.app",
+  },
+  {
+    name: "SureGrade",
+    category: "Consultancy & student intake",
+    description: "Consultancy and student intake platform.",
+    tags: ["Consultancy", "Student intake"],
+    url: "https://suregrade.name.ng",
+  },
 ] as const;
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
     id: "cs-001",
     slug: "ndh-farmfund-agricultural-investment-platform",
-    liveUrl: "https://fund.ndhnet.com",
+    liveUrl: "https://farmfund.ndhnet.com",
     liveUrlLabel: "NDH FarmFund",
     title: "NDH FarmFund: Agricultural Investment Platform",
     clientName: "NDH FarmFund",
@@ -774,9 +818,9 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     id: "cs-003",
-    slug: "ndh-estore-multi-vendor-commerce-platform",
-    title: "NDH Estore: Multi-Vendor Commerce Platform",
-    clientName: "NDH Estore",
+    slug: "ndh-shopos-multi-vendor-commerce-platform",
+    title: "NDH ShopOS: Multi-Vendor Commerce Platform",
+    clientName: "NDH ShopOS",
     isAnonymized: false,
     industry: "E-Commerce / SaaS",
     department: "web_app_development",
@@ -790,7 +834,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     insight:
       "A merchant doesn't need more sales channels — they need one system that already understands local payment rails, state-level delivery pricing, and WhatsApp as a real checkout flow instead of a generic storefront with those pieces missing.",
     strategy:
-      "Built Estore as a complete multi-tenant commerce operating system rather than a single storefront template: every vendor gets their own dashboard, their own public storefront, and their own payout and delivery configuration from the moment they sign up.",
+      "Built ShopOS as a complete multi-tenant commerce operating system rather than a single storefront template: every vendor gets their own dashboard, their own public storefront, and their own payout and delivery configuration from the moment they sign up.",
     process:
       "Designed and built a vendor dashboard covering product management, order management, payouts, and shipping configuration; a dynamic per-vendor storefront; and tiered plans from local Naira-only selling up to a multi-currency, custom-domain Global Enterprise tier with Stripe and Flutterwave payment processing and Meta ad-pixel integration.",
     solution:
@@ -817,8 +861,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     status: "published",
     clientApprovalRecorded: true,
     publishedDate: "2026-09-11",
-    liveUrl: "https://ndhestore.lovable.app",
-    liveUrlLabel: "ndhestore.lovable.app",
+    liveUrl: "https://shopos.ndhnet.com",
+    liveUrlLabel: "NDH ShopOS",
   },
   {
     id: "cs-004",
@@ -956,7 +1000,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     id: "cs-007",
     slug: "hague-export-b2b-agro-export-marketplace",
-    liveUrl: "https://export.hague.com",
+    liveUrl: "https://export.hagueco.com",
     liveUrlLabel: "Hague Export",
     title: "Hague Export: Verified B2B Agro-Export Marketplace",
     clientName: "Hague Export",
