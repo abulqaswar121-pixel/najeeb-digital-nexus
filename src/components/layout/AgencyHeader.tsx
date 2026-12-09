@@ -5,39 +5,28 @@ import { useAuth, openAuthModal } from "../../lib/authStore";
 import { useCurrencyLanguage } from "../../lib/currencyLanguageStore";
 import { ArrowRight, Check, ChevronDown, LogOut, Menu, User, X } from "lucide-react";
 
-/**
- * Which nav view each top-level header link maps to.
- *
- * AGENCY-ONLY SURFACE: the header (and the footer) carry agency destinations
- * only. Sibling and parent-gateway promotion was removed from the site
- * entirely — there is no cross-promo banner, no ecosystem switcher and no
- * family directory in either place.
- */
-const PRIMARY_LINKS: { id: MainNavView; label: string }[] = [
-  { id: "services", label: "nav_services" },
-  { id: "case-study", label: "nav_case_studies" },
-  { id: "process", label: "nav_how_it_works" },
-  { id: "talent-network", label: "nav_talent_network" },
-  { id: "insights", label: "nav_insights" },
-  { id: "contact", label: "nav_contact" },
-];
+const PRIMARY_LINKS = [
+  { label: "Services", section: "services" },
+  { label: "Selected Work", section: "selected-work" },
+  { label: "Pricing", section: "pricing" },
+  { label: "Process", section: "process" },
+  { label: "FAQ", section: "faq" },
+] as const;
 
 interface Props {
   currentView: MainNavView;
   onSelectView: (view: MainNavView) => void;
-  onOpenBriefWizard: () => void;
+  onOpenBriefWizard?: () => void;
 }
 
 /**
  * Agency header — the Academy "Precision Gateway" chrome.
  *
  * A porcelain, hairline-bordered sticky bar (not a blanket dark band) that
- * carries the Open Gateway lockup on the left, the six agency destinations in
- * the middle, and region/session tools plus the "Start a Project" CTA on the
- * right. Currency and language preferences survive as small icon-buttons with
- * a shared dropdown, so the header stays uncluttered.
+ * carries the original NDH lockup, focused studio destinations and a clear
+ * quote CTA; the utility link identifies NDH Agency as part of NDH.
  */
-export const AgencyHeader: React.FC<Props> = ({ currentView, onSelectView, onOpenBriefWizard }) => {
+export const AgencyHeader: React.FC<Props> = ({ currentView, onSelectView }) => {
   const { user, isAuthenticated, logout } = useAuth();
   const { currency, setCurrency, currencies, language, setLanguage, languages, t } =
     useCurrencyLanguage();
@@ -53,6 +42,22 @@ export const AgencyHeader: React.FC<Props> = ({ currentView, onSelectView, onOpe
     setMobileOpen(false);
     setPrefsOpen(false);
     setUserOpen(false);
+  };
+
+  const activeSection = currentView === "case-study" ? "selected-work" : currentView;
+
+  const goToSection = (section: string) => {
+    setMobileOpen(false);
+    setPrefsOpen(false);
+    if (currentView === "homepage") {
+      const target = document.getElementById(section);
+      if (target && typeof target.scrollIntoView === "function") {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      window.history.replaceState(null, "", `#${section}`);
+    } else {
+      window.location.assign(`/#${section}`);
+    }
   };
 
   const goToWorkspace = () => {
@@ -85,7 +90,10 @@ export const AgencyHeader: React.FC<Props> = ({ currentView, onSelectView, onOpe
   }, [prefsOpen, userOpen]);
 
   return (
-    <header className="border-border bg-surface/85 sticky top-0 z-50 w-full max-w-full overflow-x-clip border-b backdrop-blur-xl">
+    <header className="border-border bg-surface/95 sticky top-0 z-50 w-full max-w-full overflow-x-clip border-b backdrop-blur-xl">
+      <div className="bg-[#0A1A30] px-4 py-1.5 text-center text-[11px] text-white/80 sm:text-left sm:px-6">
+        <div className="mx-auto max-w-7xl"><a href="https://ndhnet.com" target="_blank" rel="noopener noreferrer" className="inline-flex max-w-full items-center gap-1.5 hover:text-cyan-300">← Part of Najeeb Digital Hub (ndhnet.com)</a></div>
+      </div>
       <div className="mx-auto flex h-16 w-full min-w-0 max-w-7xl items-center gap-3 px-4 sm:px-6 lg:px-8">
         {/* Brand lockup — Open Gateway tile + agency sector badge */}
         <div className="min-w-0 shrink-0">
@@ -95,30 +103,25 @@ export const AgencyHeader: React.FC<Props> = ({ currentView, onSelectView, onOpe
 
         {/* Desktop navigation — agency destinations only */}
         <nav
-          className="mx-auto hidden min-w-0 items-center gap-0.5 xl:flex"
+          className="mx-auto hidden min-w-0 items-center gap-0.5 lg:flex"
           aria-label="Main navigation"
         >
-          {PRIMARY_LINKS.map((link) => {
-            const isActive = currentView === link.id;
-            return (
-              <button
-                key={link.id}
-                type="button"
-                onClick={() => go(link.id)}
-                aria-current={isActive ? "page" : undefined}
-                className={`text-muted-foreground hover:text-foreground hover:bg-accent/60 rounded-lg px-2.5 py-2 text-[13px] font-semibold whitespace-nowrap transition-colors ${
-                  isActive ? "text-foreground bg-accent/60 font-bold" : ""
-                }`}
-              >
-                {t(link.label)}
-              </button>
-            );
-          })}
+          {PRIMARY_LINKS.map((link) => (
+            <button
+              key={link.section}
+              type="button"
+              onClick={() => goToSection(link.section)}
+              aria-current={activeSection === link.section ? "page" : undefined}
+              className="text-muted-foreground hover:text-foreground hover:bg-accent/60 rounded-lg px-2 py-2 text-[12px] font-semibold whitespace-nowrap transition-colors"
+            >
+              {link.label}
+            </button>
+          ))}
         </nav>
 
         <div className="ml-auto flex min-w-0 items-center gap-2">
           {/* Region preferences — currency + language in one compact dropdown */}
-          <div className="relative hidden md:block" ref={prefsRef}>
+          <div className="relative hidden xl:block" ref={prefsRef}>
             <button
               type="button"
               onClick={() => {
@@ -198,7 +201,7 @@ export const AgencyHeader: React.FC<Props> = ({ currentView, onSelectView, onOpe
           </div>
 
           {/* Session */}
-          <div className="relative hidden md:block" ref={userRef}>
+          <div className="relative hidden xl:block" ref={userRef}>
             {isAuthenticated && user ? (
               <>
                 <button
@@ -264,10 +267,10 @@ export const AgencyHeader: React.FC<Props> = ({ currentView, onSelectView, onOpe
           {/* Primary CTA */}
           <button
             type="button"
-            onClick={onOpenBriefWizard}
-            className="from-primary to-highlight hidden items-center gap-1.5 shrink-0 whitespace-nowrap rounded-xl bg-gradient-to-r px-4 py-2.5 text-xs font-extrabold text-white shadow-lg shadow-primary/25 transition-transform hover:scale-[1.03] active:scale-95 sm:inline-flex"
+            onClick={() => goToSection("quote-form")}
+            className="bg-blue-600 hover:bg-blue-500 hidden shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 py-2.5 text-xs font-extrabold text-white shadow-lg transition-colors lg:inline-flex"
           >
-            {t("nav_start_project")}
+            Request a Quote
             <ArrowRight className="h-3.5 w-3.5" />
           </button>
 
@@ -277,43 +280,37 @@ export const AgencyHeader: React.FC<Props> = ({ currentView, onSelectView, onOpe
             onClick={() => setMobileOpen((v) => !v)}
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
-            className="border-border bg-surface text-foreground grid h-10 w-10 place-items-center rounded-xl border xl:hidden"
+            className="border-border bg-surface text-foreground grid h-10 w-10 place-items-center rounded-xl border lg:hidden"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile drawer — same six agency destinations, nothing else */}
+      {/* Mobile drawer — compact studio links with no horizontal overflow */}
       {mobileOpen && (
-        <div className="border-border bg-surface max-h-[calc(100dvh-4rem)] overflow-y-auto border-t xl:hidden">
+        <div className="border-border bg-surface max-h-[calc(100dvh-4rem)] overflow-y-auto border-t lg:hidden">
           <div className="mx-auto max-w-7xl space-y-4 px-4 py-5 sm:px-6">
             <nav className="space-y-1" aria-label="Mobile navigation">
               {PRIMARY_LINKS.map((link) => (
                 <button
-                  key={link.id}
+                  key={link.section}
                   type="button"
-                  onClick={() => go(link.id)}
-                  className={`w-full rounded-xl px-3 py-2.5 text-left text-sm font-semibold transition-colors ${
-                    currentView === link.id
-                      ? "bg-accent text-brand-soft font-bold"
-                      : "text-foreground/80 hover:bg-accent/60"
-                  }`}
+                  onClick={() => goToSection(link.section)}
+                  aria-current={activeSection === link.section ? "page" : undefined}
+                  className="w-full rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-foreground/80 transition-colors hover:bg-accent/60"
                 >
-                  {t(link.label)}
+                  {link.label}
                 </button>
               ))}
             </nav>
 
             <button
               type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onOpenBriefWizard();
-              }}
-              className="from-primary to-highlight w-full rounded-xl bg-gradient-to-r py-3.5 text-center text-sm font-extrabold text-white shadow-lg"
+              onClick={() => goToSection("quote-form")}
+              className="w-full rounded-xl bg-blue-600 py-3.5 text-center text-sm font-extrabold text-white shadow-lg hover:bg-blue-500"
             >
-              {t("nav_start_project")}
+              Request a Quote
             </button>
 
             <div className="border-border grid grid-cols-2 gap-3 border-t pt-4">

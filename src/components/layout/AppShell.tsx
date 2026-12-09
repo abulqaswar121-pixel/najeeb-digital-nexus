@@ -66,11 +66,7 @@ export const AppShell: React.FC<AppShellProps> = ({ currentView, children }) => 
           the offer pill inside the deep-navy hero band instead, and the header
           stays 100% agency-focused. */}
       {!isPortalView && (
-        <AgencyHeader
-          currentView={currentView}
-          onSelectView={onSelectView}
-          onOpenBriefWizard={() => setIsBriefModalOpen(true)}
-        />
+        <AgencyHeader currentView={currentView} onSelectView={onSelectView} />
       )}
 
       <main id="main-content" className="flex-1">
