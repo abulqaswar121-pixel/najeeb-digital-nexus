@@ -5,9 +5,9 @@ import { shareImageMeta } from "@/lib/shareImages";
 
 export const Route = createFileRoute("/case-studies")({
   head: () => ({
-    links: [{ rel: "canonical", href: "https://agency.ndh.com.ng/case-studies" }],
+    links: [{ rel: "canonical", href: "https://agency.ndhnet.com/case-studies" }],
     meta: [
-      { property: "og:url", content: "https://agency.ndh.com.ng/case-studies" },
+      { property: "og:url", content: "https://agency.ndhnet.com/case-studies" },
       { property: "og:title", content: "Case Studies | NDH Agency" },
       {
         property: "og:description",
@@ -16,7 +16,10 @@ export const Route = createFileRoute("/case-studies")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      ...shareImageMeta("caseStudies", "NDH Agency case studies — see what we’ve built, featuring NDH SchoolOS."),
+      ...shareImageMeta(
+        "caseStudies",
+        "NDH Agency case studies — see what we’ve built, featuring NDH SchoolOS.",
+      ),
       { title: "Case Studies | NDH Agency" },
       {
         name: "description",

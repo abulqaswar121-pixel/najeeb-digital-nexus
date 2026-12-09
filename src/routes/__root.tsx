@@ -95,7 +95,7 @@ const SCHEMA_ORG_JSON = JSON.stringify({
       name: "NDH Agency",
       alternateName: "Najeeb Digital Hub Agency",
       url: "https://agency.ndhnet.com",
-      logo: "https://agency.ndhnet.com/logo.png",
+      logo: "https://agency.ndhnet.com/images/ndh-logo-mark.png",
       sameAs: [
         "https://www.facebook.com/share/1Be6HN8zjS/",
         "https://www.instagram.com/njb_digital_hub",
@@ -122,54 +122,49 @@ const SCHEMA_ORG_JSON = JSON.stringify({
     {
       "@type": "ProfessionalService",
       "@id": "https://agency.ndhnet.com/#service",
-      name: "NDH Agency Managed Digital Services Bureau",
+      name: "NDH Agency",
       description:
-        "High-velocity web engineering, mobile apps, brand identity, enterprise cloud architecture, and market research across Pan-Africa and global markets.",
+        "Custom websites, web applications, brand systems and practical AI tools for organizations in Nigeria and worldwide.",
       url: "https://agency.ndhnet.com",
       provider: {
         "@id": "https://agency.ndhnet.com/#organization",
       },
-      priceRange: "$$$$",
-      currenciesAccepted: "USD, NGN, GBP",
-      paymentAccepted: "Credit Card, Paystack, Flutterwave, Stripe, Wire Transfer",
+      priceRange: "$$",
+      currenciesAccepted: "USD, NGN",
       hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: "Digital Transformation & Engineering Services",
+        name: "Web, Software, Brand and AI Services",
         itemListElement: [
           {
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
-              name: "Enterprise Web & Cloud Engineering",
-              description:
-                "High-scale Next.js, React, Node.js and distributed cloud systems with sub-300ms latency.",
+              name: "Corporate Websites",
+              description: "Custom company websites, landing pages and search setup.",
             },
           },
           {
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
-              name: "Mobile Application Systems",
-              description:
-                "Cross-platform Flutter and native iOS/Android mobile applications with offline-first sync.",
+              name: "Web Apps and SaaS",
+              description: "Custom portals, dashboards, booking systems and databases.",
             },
           },
           {
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
-              name: "Brand Identity & Design Systems",
-              description:
-                "Comprehensive design languages, design tokens, and multi-market visual systems.",
+              name: "Brand Identity and UI/UX Design",
+              description: "Logos, design systems, pitch decks and product interfaces.",
             },
           },
           {
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
-              name: "Pan-African & Diaspora Market Research",
-              description:
-                "Empirical consumer telemetry, regulatory fintech compliance, and macro-economic intelligence.",
+              name: "AI and Workflow Automation",
+              description: "AI assistants, WhatsApp tools and internal business systems.",
             },
           },
         ],
@@ -179,7 +174,7 @@ const SCHEMA_ORG_JSON = JSON.stringify({
       "@type": "WebSite",
       "@id": "https://agency.ndhnet.com/#website",
       url: "https://agency.ndhnet.com",
-      name: "NDH Agency | Managed Digital Services Bureau",
+      name: "NDH Agency | Web, Software & Brand Systems",
       publisher: {
         "@id": "https://agency.ndhnet.com/#organization",
       },
@@ -196,7 +191,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "NDH Agency is a premium managed digital services bureau. We engineer enterprise software, mobile apps, brand systems, cloud architectures, and Pan-African market research with strict SLAs, dedicated PM oversight, and guaranteed delivery.",
+          "NDH Agency designs and builds custom websites, web applications, brand systems and practical AI tools for organizations in Nigeria and worldwide.",
       },
       {
         name: "keywords",

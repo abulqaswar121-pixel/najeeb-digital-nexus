@@ -10,9 +10,9 @@ const PMPortal = React.lazy(() =>
 
 export const Route = createFileRoute("/portal/pm")({
   head: () => ({
-    links: [{ rel: "canonical", href: "https://agency.ndh.com.ng/portal/pm" }],
+    links: [{ rel: "canonical", href: "https://agency.ndhnet.com/portal/pm" }],
     meta: [
-      { property: "og:url", content: "https://agency.ndh.com.ng/portal/pm" },
+      { property: "og:url", content: "https://agency.ndhnet.com/portal/pm" },
       {
         name: "description",
         content: "Private workspace for managing NDH Agency project delivery.",

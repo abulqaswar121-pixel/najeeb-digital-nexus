@@ -8,7 +8,8 @@ const shareImages = { home, services, caseStudies, talentNetwork, contact };
 
 /** Leaf routes only: never inherit a homepage picture on unrelated pages. */
 export function shareImageMeta(page: keyof typeof shareImages, alt: string) {
-  const url = new URL(shareImages[page].url, "https://agency.ndh.com.ng").href;
+  // Social crawlers need an absolute public URL on the current primary domain.
+  const url = new URL(shareImages[page].url, "https://agency.ndhnet.com").href;
   return [
     { property: "og:image", content: url },
     { property: "og:image:secure_url", content: url },

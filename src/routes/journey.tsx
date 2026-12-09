@@ -5,9 +5,9 @@ import { MainNavView } from "../components/layout/navViews";
 
 export const Route = createFileRoute("/journey")({
   head: () => ({
-    links: [{ rel: "canonical", href: "https://agency.ndh.com.ng/journey" }],
+    links: [{ rel: "canonical", href: "https://agency.ndhnet.com/journey" }],
     meta: [
-      { property: "og:url", content: "https://agency.ndh.com.ng/journey" },
+      { property: "og:url", content: "https://agency.ndhnet.com/journey" },
       {
         name: "description",
         content: "Explore how NDH Agency projects move from a brief to delivery.",

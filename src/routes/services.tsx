@@ -5,9 +5,9 @@ import { shareImageMeta } from "@/lib/shareImages";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
-    links: [{ rel: "canonical", href: "https://agency.ndh.com.ng/services" }],
+    links: [{ rel: "canonical", href: "https://agency.ndhnet.com/services" }],
     meta: [
-      { property: "og:url", content: "https://agency.ndh.com.ng/services" },
+      { property: "og:url", content: "https://agency.ndhnet.com/services" },
       {
         property: "og:description",
         content:

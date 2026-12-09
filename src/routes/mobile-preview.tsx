@@ -4,9 +4,9 @@ import { MobileSimulatorPreview } from "../components/directions/views/MobileSim
 
 export const Route = createFileRoute("/mobile-preview")({
   head: () => ({
-    links: [{ rel: "canonical", href: "https://agency.ndh.com.ng/mobile-preview" }],
+    links: [{ rel: "canonical", href: "https://agency.ndhnet.com/mobile-preview" }],
     meta: [
-      { property: "og:url", content: "https://agency.ndh.com.ng/mobile-preview" },
+      { property: "og:url", content: "https://agency.ndhnet.com/mobile-preview" },
       { name: "description", content: "View a mobile project preview from NDH Agency." },
       { property: "og:title", content: "Mobile Preview | NDH Agency" },
       { property: "og:description", content: "View a mobile project preview from NDH Agency." },

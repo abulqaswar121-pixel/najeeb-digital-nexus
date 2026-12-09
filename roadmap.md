@@ -3,7 +3,8 @@
 - [x] Shorten the homepage: remove repeated guarantees, portfolio and final sales banner.
 - [x] Restore the four-step process and ₦150k / ₦400k / ₦950k starting prices.
 - [x] Add verified client logos and correct ShopOS names and live links.
-- [ ] Run focused tests and check the homepage on phone and desktop.
+- [x] Run all 106 tests and check the homepage, logos and prices on phone and desktop.
+- [ ] Replace the SchoolOS link when the user supplies its full working website address.
 - [x] Project request creates the client account and opens their portal.
 - [x] Pop-up windows fit every screen with all edges visible.
 - [x] All four portals use a clean white look; dark only in the top bar and footer.
@@ -25,7 +26,6 @@
 
 - [x] Create five clear, branded pictures for Home, Services, Case Studies, Talent Network and Contact.
 - [x] Give each page its own share picture and check the served page details (unique JPEGs, matching Open Graph/Twitter URLs, 1200×630, under 200 KB).
-- Existing homepage/footer tests still expect the pre-Arena layout; 11 failures are unrelated to the share pictures and need a separate test refresh.
 
 ## App installation and offline upgrade
 
