@@ -206,17 +206,10 @@ describe("Agency header — 100% agency services, zero ecosystem promotion", () 
     const links = [...container.querySelectorAll("header nav button, header nav a")].map((el) =>
       el.textContent?.trim(),
     );
-    expect(links).toEqual([
-      "Services",
-      "Case Studies",
-      "How It Works",
-      "Talent Network",
-      "Insights",
-      "Contact",
-    ]);
+    expect(links).toEqual(["Services", "Selected Work", "Pricing", "Process", "FAQ"]);
 
-    // The CTA is the seventh destination, outside the nav list.
-    expect(screen.getByRole("button", { name: /start a project/i })).toBeInTheDocument();
+    // The CTA scrolls to the quote form from both desktop navigation and mobile menu.
+    expect(screen.getByRole("button", { name: /request a quote/i })).toBeInTheDocument();
   });
 
   it("never renders the ecosystem switcher, an Academy link or a sibling subdomain", () => {
@@ -233,7 +226,7 @@ describe("Agency header — 100% agency services, zero ecosystem promotion", () 
     const { container } = renderHeader("case-study");
     const active = container.querySelector('[aria-current="page"]');
     expect(active).not.toBeNull();
-    expect(active!.textContent).toContain("Case Studies");
+    expect(active!.textContent).toContain("Selected Work");
   });
 });
 
@@ -255,7 +248,9 @@ describe("Footer — deep-navy anchor, still 100% agency-focused", () => {
 
     const text = footer.textContent ?? "";
     expect(text).toContain("We design and build world-class digital systems");
-    expect(text).toContain("hello@ndh.com.ng");
+    expect(text).toContain("agency@ndhnet.com");
+    expect(text).toContain("contact@ndhnet.com");
+    expect(text).toContain("+234 902 993 2794");
   });
 
   it("carries no sibling, parent-gateway or Academy promotion", () => {

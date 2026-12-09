@@ -134,6 +134,9 @@
     "entities": "4.5.0",
     "htmlparser2@10.1.0": {
       "entities": "7.0.1"
+    },
+    "parse5": {
+      "entities": "8.1.0"
     }
   }
 }

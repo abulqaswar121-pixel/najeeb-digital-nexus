@@ -14,200 +14,78 @@ import { HomepagePreview } from "@/components/directions/views/HomepagePreview";
  * — see e2e/brand-ecosystem.spec.ts.
  */
 
-/* ------------------------------------------------------------------ *
- * 1. Academy contrast rhythm — deep navy → porcelain → white → …
- * ------------------------------------------------------------------ */
-
-function bandSequence(container: HTMLElement): string[] {
-  return [...container.querySelectorAll("section.gw-band")].map((el) => {
-    if (el.classList.contains("gw-band-hero")) return "hero";
-    if (el.classList.contains("gw-band-white")) return "white";
-    if (el.classList.contains("gw-band-porcelain")) return "porcelain";
-    return "unknown";
-  });
-}
-
-describe("Homepage Academy contrast rhythm", () => {
+describe("NDH Agency studio homepage", () => {
   const renderHome = () =>
     render(<HomepagePreview onOpenBriefWizard={() => {}} onSelectScreen={() => {}} />);
 
-  it("runs navy hero → white → porcelain → white → porcelain → white", () => {
+  it("shows the requested studio hero copy and primary contact actions", () => {
+    renderHome();
+    expect(screen.getByText("NDH AGENCY · WEB, BRAND & SOFTWARE ENGINEERING")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "Custom Websites, Brand Systems, and Full-Stack Software Engineered for Growth.",
+    );
+    expect(screen.getByText(/production-grade web applications.*worldwide/i)).toBeInTheDocument();
+    expect(screen.getByText("Dedicated Project Manager")).toBeInTheDocument();
+    expect(screen.getByText("Written Scope & Timeline")).toBeInTheDocument();
+    expect(screen.getByText("100% Client Code Ownership")).toBeInTheDocument();
+    expect(screen.getByText("Global Delivery")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /start a project/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /chat on whatsapp/i })).toHaveAttribute(
+      "href",
+      "https://wa.me/2349029932794",
+    );
+  });
+
+  it("renders four equal-style core service cards", () => {
     const { container } = renderHome();
-    expect(bandSequence(container)).toEqual([
-      "hero",
-      "white",
-      "porcelain",
-      "white",
-      "porcelain",
-      "white",
+    const cards = container.querySelectorAll("#services article.gw-card");
+    expect(cards).toHaveLength(4);
+    for (const title of [
+      "Corporate & High-Converting Websites",
+      "Full-Stack Web Apps & SaaS MVPs",
+      "Brand Identity & UI/UX Design",
+      "Practical AI & Workflow Automation",
+    ]) expect(container.textContent).toContain(title);
+  });
+
+  it("shows all four live portfolio links", () => {
+    const { container } = renderHome();
+    const work = container.querySelector("#selected-work")!;
+    expect(work.querySelectorAll("article")).toHaveLength(4);
+    const liveLinks = [...work.querySelectorAll<HTMLAnchorElement>("a")].map((link) => link.href);
+    expect(liveLinks).toEqual([
+      "https://ndhnet.com/",
+      "https://ndhnet.com/",
+      "https://ndhnet.com/",
+      "https://suregrade.name.ng/",
     ]);
   });
 
-  it("never places two light bands of the same tone adjacent to each other", () => {
-    const { container } = renderHome();
-    const bands = bandSequence(container);
-    for (let i = 1; i < bands.length; i++) {
-      expect(bands[i], `band ${i} repeats band ${i - 1}`).not.toBe(bands[i - 1]);
-    }
+  it("switches the pricing cards between naira and dollars", () => {
+    renderHome();
+    expect(screen.getByText("From ₦150,000")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "$ USD" }));
+    expect(screen.getByText("From $150")).toBeInTheDocument();
+    expect(screen.getByText("From $400")).toBeInTheDocument();
+    expect(screen.getByText("From $950+")).toBeInTheDocument();
+    expect(screen.getByText("Exact quotes are confirmed in writing before work begins.")).toBeInTheDocument();
   });
 
-  it("closes on the deep-navy anchor band, not a light one", () => {
-    const { container } = renderHome();
-    const anchor = container.querySelector(".gw-band-anchor");
-    expect(anchor).not.toBeNull();
-    expect(anchor!.classList.contains("band-dark")).toBe(true);
-    // The anchor must not be counted as a light band by the rhythm above.
-    expect(bandSequence(container)).not.toContain("unknown");
+  it("provides a quote form and a WhatsApp link prefilled with entered project details", () => {
+    renderHome();
+    fireEvent.change(screen.getByLabelText("Full Name"), { target: { value: "Ada Example" } });
+    fireEvent.change(screen.getByLabelText("Project Brief"), { target: { value: "Build a booking platform" } });
+    const whatsapp = screen.getByRole("link", { name: /send via whatsapp/i });
+    expect(whatsapp.getAttribute("href")).toContain("wa.me/2349029932794?text=");
+    expect(decodeURIComponent(whatsapp.getAttribute("href")!)).toContain("Ada Example");
+    expect(decodeURIComponent(whatsapp.getAttribute("href")!)).toContain("Build a booking platform");
+    expect(screen.getByRole("button", { name: /submit quote request/i })).toBeInTheDocument();
   });
 
-  it("drops hardcoded dark canvases from every light band", () => {
+  it("keeps the homepage client case-study and testimonial band", () => {
     const { container } = renderHome();
-    for (const band of container.querySelectorAll(".gw-band-white, .gw-band-porcelain")) {
-      // The band supplies the surface; a leftover hex canvas would fight it.
-      expect(band.className).not.toMatch(/bg-\[#0[0-9A-Fa-f]{6}\]/);
-    }
-  });
-
-  it("carries the animated bureau pill, gradient headline and stat counters in the hero", () => {
-    const { container } = renderHome();
-    const hero = container.querySelector(".gw-band-hero")!;
-    expect(hero).not.toBeNull();
-
-    const pill = hero.querySelector(".gw-eyebrow");
-    expect(pill).not.toBeNull();
-    expect(pill!.querySelector(".gw-eyebrow-dot")).not.toBeNull();
-    expect(pill!.textContent).toMatch(/Najeeb Digital Hub/i);
-
-    // The gradient highlight span sits inside the h1.
-    expect(hero.querySelector("h1 .text-gradient-brand")).not.toBeNull();
-    expect(hero.querySelectorAll("h1").length).toBe(1);
-
-    // Four high-contrast stat counters, each with a value, label and sub-line.
-    const stats = container.querySelectorAll("#hero-stats > div");
-    expect(stats.length).toBe(4);
-    for (const stat of stats) {
-      expect(stat.querySelector(".font-mono.font-black")).not.toBeNull();
-    }
-  });
-
-  it("keeps the estimator deep-linkable (the hero pill scrolls to #estimator)", () => {
-    const { container } = renderHome();
-    const estimator = container.querySelector("#estimator");
-    expect(estimator).not.toBeNull();
-    expect(estimator!.classList.contains("gw-band-porcelain")).toBe(true);
-  });
-
-  it("keeps the case-study band present even before the API responds", () => {
-    // Case-study content is fetched (see the e2e suite for the loaded state);
-    // the band, its headline and the navy photo plate treatment are static.
-    const { container } = renderHome();
-    const band = container.querySelector("#case-studies")!;
-    expect(band).not.toBeNull();
-    expect(band.classList.contains("gw-band-white")).toBe(true);
-    expect(band.textContent).toContain("Real projects for real clients");
-  });
-
-  it("keeps the estimator deep-linkable (the hero pill scrolls to #estimator)", () => {
-    const { container } = renderHome();
-    const estimator = container.querySelector("#estimator");
-    expect(estimator).not.toBeNull();
-    expect(estimator!.classList.contains("gw-band-porcelain")).toBe(true);
-  });
-});
-
-/* ------------------------------------------------------------------ *
- * 1b. The Academy layout primitives
- * ------------------------------------------------------------------ */
-
-describe.skip("Continuous services marquee (removed from homepage to avoid repetition)", () => {
-  const renderHome = () =>
-    render(<HomepagePreview onOpenBriefWizard={() => {}} onSelectScreen={() => {}} />);
-
-  it("streams all 16 departments twice for a seamless loop", () => {
-    const { container } = renderHome();
-    const tracks = container.querySelectorAll(".gw-marquee-track");
-    expect(tracks.length).toBeGreaterThanOrEqual(2);
-
-    // The 16-department ticker is the first one, doubled for the loop.
-    const departmentItems = tracks[0]!.querySelectorAll(".gw-marquee-item");
-    expect(departmentItems.length).toBe(32);
-    for (const label of [
-      "UI/UX Design",
-      "AI Automation",
-      "Web App Development",
-      "Cloud DevOps",
-      "Cybersecurity",
-    ]) {
-      expect(tracks[0]!.textContent).toContain(label);
-    }
-    // Each item carries its category icon.
-    expect(tracks[0]!.querySelectorAll("svg").length).toBe(32);
-  });
-
-  it("sits directly beneath the hero band", () => {
-    const { container } = renderHome();
-    const hero = container.querySelector(".gw-band-hero")!;
-    const next = hero.nextElementSibling;
-    expect(next!.querySelector(".gw-marquee-track")).not.toBeNull();
-  });
-});
-
-describe("4-step delivery arc", () => {
-  const renderHome = () =>
-    render(<HomepagePreview onOpenBriefWizard={() => {}} onSelectScreen={() => {}} />);
-
-  it("numbers the four steps 01 → 04 with the locked titles", () => {
-    const { container } = renderHome();
-    const numerals = [...container.querySelectorAll(".gw-step-numeral")].map((el) =>
-      el.textContent?.trim(),
-    );
-    expect(numerals).toEqual(["01", "02", "03", "04"]);
-
-    for (const title of [
-      "Tell Us Your Idea",
-      "Meet Your Manager",
-      "We Build In Steps",
-      "Launch & Support",
-    ]) {
-      expect(container.textContent).toContain(title);
-    }
-  });
-
-  it("gives every step a tinted icon pill on an elevated card", () => {
-    const { container } = renderHome();
-    const arc = container.querySelector("#delivery-arc")!;
-    const cards = arc.querySelectorAll(".gw-card");
-    expect(cards.length).toBe(4);
-    for (const card of cards) {
-      expect(card.querySelector(".gw-icon-pill")).not.toBeNull();
-    }
-  });
-});
-
-describe("16 department showcase", () => {
-  const renderHome = () =>
-    render(<HomepagePreview onOpenBriefWizard={() => {}} onSelectScreen={() => {}} />);
-
-  it("renders all 16 departments as elevated white cards with icon pills", () => {
-    const { container } = renderHome();
-    const showcase = container.querySelector("#departments")!;
-    const cards = showcase.querySelectorAll("article.gw-card");
-    expect(cards.length).toBe(8);
-
-    for (const card of cards) {
-      expect(card.querySelector(".gw-icon-pill")).not.toBeNull();
-      // Active capacity badge.
-      expect(card.textContent).toMatch(/\d+ active/i);
-      // Interactive hover state requested by the design spec.
-      expect(card.classList.contains("gw-card-hover")).toBe(true);
-    }
-  });
-
-  it("keeps two-line scope summaries, not the raw long descriptions", () => {
-    const { container } = renderHome();
-    const showcase = container.querySelector("#departments")!;
-    const summaries = showcase.querySelectorAll("p.line-clamp-2");
-    expect(summaries.length).toBe(8);
+    expect(container.querySelector("#case-studies")).not.toBeNull();
+    expect(container.textContent).toContain("What clients say");
   });
 });
 
