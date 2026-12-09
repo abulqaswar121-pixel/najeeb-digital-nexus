@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import heroImage from "@/assets/share-home-photo.jpg";
 
 import { useCurrencyLanguage } from "../../../lib/currencyLanguageStore";
+import { LIVE_CLIENT_PLATFORMS } from "../../../data/mockData";
 import { useCaseStudies } from "../../../lib/databaseStore";
 import { ClientsMarquee } from "../../home/Marquees";
 import { SectionHeading } from "../../home/SectionHeading";
@@ -61,7 +62,8 @@ export const HomepagePreview: React.FC<HomepagePreviewProps> = ({
   };
 
   const caseStudiesData = useCaseStudies();
-  const currentCase = caseStudiesData[activeCaseIdx] || caseStudiesData[0];
+  const featuredSpotlight = caseStudiesData.find((item) => /Hague Export|NDH SchoolOS/.test(item.clientName));
+  const currentCase = featuredSpotlight || caseStudiesData[activeCaseIdx] || caseStudiesData[0];
 
   // Only case studies that carry recorded client approval and a real quote are
   // shown as feedback — the platform's honesty rule for testimonials.
@@ -117,6 +119,9 @@ export const HomepagePreview: React.FC<HomepagePreviewProps> = ({
                 <span>Start a Project</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
+              <button onClick={() => onSelectScreen("contact")} className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-cyan-200/30 bg-cyan-300/15 px-6 py-4 text-sm font-bold text-white hover:bg-cyan-300/25 sm:w-auto">
+                Book 15-Min Intro Call
+              </button>
               <a
                 href="https://wa.me/2349029932794"
                 target="_blank"
@@ -129,7 +134,7 @@ export const HomepagePreview: React.FC<HomepagePreviewProps> = ({
           </div>
 
           <div className="grid grid-cols-1 gap-2 border-t border-white/15 pt-5 text-xs font-semibold text-white/90 sm:grid-cols-2 lg:grid-cols-4">
-            {["Dedicated Project Manager", "Written Scope & Timeline", "100% Client Code Ownership", "Global Delivery"].map((item) => (
+            {["Dedicated PM", "100% Code Ownership", "GMT+1 Global Timezone Overlap", "Milestone Escrow"].map((item) => (
               <div key={item} className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 shrink-0 text-cyan-300" />{item}</div>
             ))}
           </div>
@@ -169,38 +174,12 @@ export const HomepagePreview: React.FC<HomepagePreviewProps> = ({
         </div>
       </section>
 
-      {/* Concise delivery partnership */}
-      <section className="gw-band gw-band-white scroll-mt-24 py-12 sm:py-16" id="process">
-        <div className="mx-auto max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="text-brand-soft text-xs font-bold uppercase tracking-wider">Built for delivery</p>
-              <h2 className="font-display mt-2 text-2xl font-black tracking-tight sm:text-3xl">A clear path from brief to launch.</h2>
-            </div>
-            <p className="text-muted-foreground max-w-xl text-sm leading-relaxed">One accountable team takes your project from discovery through architecture and build to a supported launch.</p>
-          </div>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {["Discover", "Architect", "Build", "Launch"].map((step, index) => (
-              <div key={step} className="flex items-center gap-3 rounded-xl border border-border bg-surface p-4">
-                <span className="text-brand-soft font-mono text-xs font-bold">0{index + 1}</span>
-                <span className="font-semibold">{step}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Selected production work with live public links */}
       <section id="selected-work" className="gw-band gw-band-porcelain gw-band-roomy scroll-mt-24">
         <div className="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="Selected work" title="Built, shipped, and working in the real world" description="A few production platforms from across the NDH ecosystem and our client work." />
-          <div className="grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { name: "Najeeb Digital Hub", category: "Technology venture studio", description: "Multi-language technology venture studio and ecosystem gateway.", tags: ["Multilingual", "Digital ecosystem"], url: "https://ndhnet.com" },
-              { name: "NDH SchoolOS", category: "Education SaaS", description: "School management platform with grading, fee workflows, and parent alerts.", tags: ["School management", "SaaS"], url: "https://ndhnet.com" },
-              { name: "NDH ShopOS", category: "Retail technology", description: "Cloud storefront operating system for modern retail merchants.", tags: ["Commerce", "Cloud platform"], url: "https://ndhnet.com" },
-              { name: "SureGrade", category: "Consultancy platform", description: "Academic and professional consultancy platform with instant WhatsApp intake.", tags: ["Education", "WhatsApp intake"], url: "https://suregrade.name.ng" },
-            ].map((project) => (
+          <div className="grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {LIVE_CLIENT_PLATFORMS.slice(0, 6).map((project) => (
               <article key={project.name} className="gw-card flex min-w-0 flex-col gap-4 p-5 sm:p-6">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0"><p className="text-brand-soft text-[10px] font-bold uppercase tracking-wider">{project.category}</p><h3 className="mt-2 break-words font-display text-xl font-bold">{project.name}</h3></div>
@@ -226,9 +205,9 @@ export const HomepagePreview: React.FC<HomepagePreviewProps> = ({
           </div>
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             {[
-              { title: "Launch Website", ngn: "₦150,000", usd: "$150", details: "1–5 pages, mobile-ready, SEO, WhatsApp integration." },
-              { title: "Growth Business Platform", ngn: "₦400,000", usd: "$400", details: "Custom multi-page site or portal, admin dashboard, Paystack / Stripe integration." },
-              { title: "Custom SaaS / Enterprise", ngn: "₦950,000+", usd: "$950+", details: "Full-stack web app, custom database, authentication, and dedicated engineering lead." },
+              { title: "Launch Website", ngn: "₦250,000", usd: "$250", details: "A responsive, search-ready business website with clear conversion paths." },
+              { title: "Custom Business Platform / Portal", ngn: "₦650,000", usd: "$650", details: "Custom workflows, role-based access, and a business-ready portal." },
+              { title: "SaaS MVP / Enterprise Web App", ngn: "₦1,400,000+", usd: "$1,400+", details: "Full-stack product engineering, custom data model, authentication, and delivery leadership." },
             ].map((plan) => (
               <article key={plan.title} className="gw-card flex min-w-0 flex-col gap-4 p-6 sm:p-7">
                 <h3 className="font-display text-xl font-bold">{plan.title}</h3>
@@ -239,6 +218,15 @@ export const HomepagePreview: React.FC<HomepagePreviewProps> = ({
             ))}
           </div>
           <p className="text-center text-xs text-muted-foreground">Exact quotes are confirmed in writing before work begins.</p>
+        </div>
+      </section>
+
+      <section id="guarantees" className="gw-band gw-band-porcelain py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading eyebrow="Global guarantees" title="Clarity and ownership at every milestone" description="A dependable delivery partnership for teams working across borders." />
+          <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {["100% IP Transfer", "Milestone Payments", "Mutual NDA", "Direct PM Chat"].map((item) => <div key={item} className="gw-card flex items-center gap-3 p-5"><ShieldCheck className="h-5 w-5 shrink-0 text-brand-soft"/><span className="font-bold">{item}</span></div>)}
+          </div>
         </div>
       </section>
 
@@ -453,7 +441,7 @@ export const HomepagePreview: React.FC<HomepagePreviewProps> = ({
               <label className="space-y-1.5 text-sm font-semibold">Company / Organization<input required autoComplete="organization" value={quote.organization} onChange={(e) => setQuote({ ...quote, organization: e.target.value })} className="w-full min-w-0 rounded-xl border border-border bg-surface-raised px-4 py-3 text-sm font-normal" /></label>
               <label className="space-y-1.5 text-sm font-semibold">Email or WhatsApp Number<input required value={quote.contact} onChange={(e) => setQuote({ ...quote, contact: e.target.value })} className="w-full min-w-0 rounded-xl border border-border bg-surface-raised px-4 py-3 text-sm font-normal" /></label>
               <label className="space-y-1.5 text-sm font-semibold">Service Needed<select value={quote.service} onChange={(e) => setQuote({ ...quote, service: e.target.value })} className="w-full min-w-0 rounded-xl border border-border bg-surface-raised px-4 py-3 text-sm font-normal"><option>Website</option><option>Web App/SaaS</option><option>Branding</option><option>AI Integration</option></select></label>
-              <label className="space-y-1.5 text-sm font-semibold sm:col-span-2">Estimated Budget<select required value={quote.budget} onChange={(e) => setQuote({ ...quote, budget: e.target.value })} className="w-full min-w-0 rounded-xl border border-border bg-surface-raised px-4 py-3 text-sm font-normal"><option value="" disabled>Select a starting range</option><option>₦150,000 / $150</option><option>₦400,000 / $400</option><option>₦950,000+ / $950+</option><option>To be discussed</option></select></label>
+              <label className="space-y-1.5 text-sm font-semibold sm:col-span-2">Estimated Budget<select required value={quote.budget} onChange={(e) => setQuote({ ...quote, budget: e.target.value })} className="w-full min-w-0 rounded-xl border border-border bg-surface-raised px-4 py-3 text-sm font-normal"><option value="" disabled>Select a starting range</option><option>₦250,000 / $250</option><option>₦650,000 / $650</option><option>₦1,400,000+ / $1,400+</option><option>To be discussed</option></select></label>
               <label className="space-y-1.5 text-sm font-semibold sm:col-span-2">Project Brief<textarea required rows={5} value={quote.brief} onChange={(e) => setQuote({ ...quote, brief: e.target.value })} placeholder="What are you aiming to build, and what would success look like?" className="w-full min-w-0 resize-y rounded-xl border border-border bg-surface-raised px-4 py-3 text-sm font-normal" /></label>
               <div className="flex flex-col gap-3 pt-2 sm:col-span-2 sm:flex-row">
                 <button type="submit" className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-bold text-white hover:bg-blue-500 sm:w-auto">Submit Quote Request <ArrowRight className="h-4 w-4" /></button>

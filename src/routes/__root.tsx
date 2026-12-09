@@ -91,11 +91,11 @@ const SCHEMA_ORG_JSON = JSON.stringify({
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://agency.ndh.com.ng/#organization",
+      "@id": "https://agency.ndhnet.com/#organization",
       name: "NDH Agency",
       alternateName: "Najeeb Digital Hub Agency",
-      url: "https://agency.ndh.com.ng",
-      logo: "https://agency.ndh.com.ng/logo.png",
+      url: "https://agency.ndhnet.com",
+      logo: "https://agency.ndhnet.com/logo.png",
       sameAs: [
         "https://www.facebook.com/share/1Be6HN8zjS/",
         "https://www.instagram.com/njb_digital_hub",
@@ -105,7 +105,7 @@ const SCHEMA_ORG_JSON = JSON.stringify({
           "@type": "ContactPoint",
           telephone: "+234-902-993-2794",
           contactType: "customer service",
-          email: "hello@ndh.com.ng",
+          email: "agency@ndhnet.com",
           areaServed: ["NG", "GB", "US", "GH", "KE", "ZA"],
           availableLanguage: ["English", "French", "Arabic"],
         },
@@ -121,13 +121,13 @@ const SCHEMA_ORG_JSON = JSON.stringify({
     },
     {
       "@type": "ProfessionalService",
-      "@id": "https://agency.ndh.com.ng/#service",
+      "@id": "https://agency.ndhnet.com/#service",
       name: "NDH Agency Managed Digital Services Bureau",
       description:
         "High-velocity web engineering, mobile apps, brand identity, enterprise cloud architecture, and market research across Pan-Africa and global markets.",
-      url: "https://agency.ndh.com.ng",
+      url: "https://agency.ndhnet.com",
       provider: {
-        "@id": "https://agency.ndh.com.ng/#organization",
+        "@id": "https://agency.ndhnet.com/#organization",
       },
       priceRange: "$$$$",
       currenciesAccepted: "USD, NGN, GBP",
@@ -177,11 +177,11 @@ const SCHEMA_ORG_JSON = JSON.stringify({
     },
     {
       "@type": "WebSite",
-      "@id": "https://agency.ndh.com.ng/#website",
-      url: "https://agency.ndh.com.ng",
+      "@id": "https://agency.ndhnet.com/#website",
+      url: "https://agency.ndhnet.com",
       name: "NDH Agency | Managed Digital Services Bureau",
       publisher: {
-        "@id": "https://agency.ndh.com.ng/#organization",
+        "@id": "https://agency.ndhnet.com/#organization",
       },
     },
   ],

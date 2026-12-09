@@ -682,12 +682,25 @@ export function calculateRevenueSplit(
 // /api/talents/me (a talent's own full record). See src/lib/databaseStore.ts
 // `useInternalTalents`/`usePublicTalents`/`useMyTalentProfile`.
 
+/** Production portfolio destinations approved for public linking. */
+export const LIVE_CLIENT_PLATFORMS = [
+  { name: "Hague Export", category: "B2B agro-export marketplace", description: "B2B agro-export marketplace.", tags: ["B2B trade", "Agro-export"], url: "https://export.hague.com" },
+  { name: "Hague Corporation", category: "Global corporate & trade holding", description: "Global corporate and trade holding.", tags: ["Corporate", "Trade"], url: "https://hagueco.com" },
+  { name: "NDH SchoolOS", category: "Education SaaS", description: "School operating system for terminal report cards, staff payroll, and fee collection.", tags: ["Education", "SaaS"], url: "https://schoolos.ndhnet.app" },
+  { name: "NDH ShopOS", category: "Retail technology", description: "Cloud retail engine and multi-currency merchant storefront platform.", tags: ["Commerce", "Multi-currency"], url: "https://shopos.ndhnet.com" },
+  { name: "NDH FarmFund", category: "Agricultural technology", description: "Agricultural investment ledger, farm operations tracking, and cooperative equity platform.", tags: ["Agriculture", "Investment"], url: "https://fund.ndhnet.com" },
+  { name: "FMIE", category: "Industrial engineering", description: "Facilities Management, Industrial Engineering, and technical compliance portal.", tags: ["Facilities", "Compliance"], url: "https://fmie.lovable.app" },
+  { name: "SureGrade", category: "Consultancy & student intake", description: "Consultancy and student intake platform.", tags: ["Consultancy", "Student intake"], url: "https://suregrade.name.ng" },
+] as const;
+
 export const CASE_STUDIES: CaseStudy[] = [
   {
     id: "cs-001",
-    slug: "apex-agri-capital-shared-farm-ledger",
-    title: "Apex Agri-Capital: Shared Farm Ledger",
-    clientName: "Apex Agri-Capital",
+    slug: "ndh-farmfund-agricultural-investment-platform",
+    liveUrl: "https://fund.ndhnet.com",
+    liveUrlLabel: "NDH FarmFund",
+    title: "NDH FarmFund: Agricultural Investment Platform",
+    clientName: "NDH FarmFund",
     isAnonymized: false,
     industry: "Agriculture / Investment Cooperative",
     department: "web_app_development",
@@ -695,7 +708,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     heroImage: apexAgriCapitalImg,
     galleryImages: [],
     summary:
-      "A role-based web application built for a growing agriculture investment cooperative (catfish, poultry, and goat farming), designed to track contributions, expenses, and member equity as the group scales toward 100 members.",
+      "Agricultural investment ledger, farm operations tracking, and cooperative equity platform.",
     challenge:
       "A growing agriculture investment cooperative needed transparent tracking of contributions, expenses, and member equity across catfish, poultry, and goat farming operations. Manual, informal tracking made it hard for a founding group to onboard new investing members with confidence.",
     insight:
@@ -712,7 +725,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         "The Shared Farm Ledger gave our co-operative full transparency over every Naira contributed and spent. Having clear role-based views made member onboarding effortless.",
       author: "Najeeb Ahmad",
       title: "Co-Founding Partner",
-      company: "Apex Agri-Capital",
+      company: "NDH FarmFund",
       verifiedNDH: true,
     },
     techStack: ["Web Application", "Role-Based Access Control"],
@@ -910,9 +923,11 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     id: "cs-006",
-    slug: "schooldesk-report-salary-fees-platform",
-    title: "SchoolDesk: Report Sheets, Salary & Fees Platform",
-    clientName: "SchoolDesk",
+    slug: "ndh-schoolos-reports-payroll-fees-platform",
+    liveUrl: "https://schoolos.ndhnet.app",
+    liveUrlLabel: "NDH SchoolOS",
+    title: "NDH SchoolOS: Reports, Payroll & Fees Platform",
+    clientName: "NDH SchoolOS",
     isAnonymized: false,
     industry: "Education / School Administration",
     department: "data_business",
@@ -920,13 +935,13 @@ export const CASE_STUDIES: CaseStudy[] = [
     heroImage: schoolDeskImg,
     galleryImages: [],
     summary:
-      "A school administration platform bringing report sheet generation, staff salary payment, and school fees tracking into one connected system.",
+      "School operating system for terminal report cards, staff payroll, and fee collection.",
     challenge:
       "Schools were running report-sheet generation, staff salary payment, and fee collection as three separate manual processes, each prone to errors and slow at the end of every term.",
     insight:
       "A school's administrative load doesn't come from any single task — it's the handoffs between grading, payroll, and fee reconciliation that eat the most staff time when each lives in its own spreadsheet.",
     strategy:
-      "Built SchoolDesk as one connected system rather than three separate tools, so report sheets, salary payments, and fee tracking all pull from the same underlying student and staff records.",
+      "Built NDH SchoolOS as one connected system rather than three separate tools, so report sheets, salary payments, and fee tracking all pull from the same underlying student and staff records.",
     process:
       "Designed and built a web platform covering report sheet generation and grading, staff salary payment processing, and school fees tracking and reconciliation, all drawing from shared school records.",
     solution:
@@ -941,8 +956,10 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     id: "cs-007",
     slug: "hague-export-b2b-agro-export-marketplace",
-    title: "Hague Brands: Verified B2B Agro-Export Marketplace",
-    clientName: "Hague Brands",
+    liveUrl: "https://export.hague.com",
+    liveUrlLabel: "Hague Export",
+    title: "Hague Export: Verified B2B Agro-Export Marketplace",
+    clientName: "Hague Export",
     isAnonymized: false,
     industry: "B2B Trade / AgriTech Marketplace",
     department: "web_app_development",
@@ -983,8 +1000,6 @@ export const CASE_STUDIES: CaseStudy[] = [
     status: "published",
     clientApprovalRecorded: true,
     publishedDate: "2026-10-02",
-    liveUrl: "https://hague-export.lovable.app",
-    liveUrlLabel: "hague-export.lovable.app",
   },
 ];
 

@@ -43,7 +43,7 @@ const HERO_SLIDES: HeroSlide[] = [
     statSubtext: "Built to scale from a founding group toward 100 members",
     image: apexAgriCapitalImg,
     tags: ["Web Application", "Role-Based Access"],
-    client: "Apex Agri-Capital",
+    client: "NDH FarmFund",
   },
   {
     id: "miftah-al-arabiyyah",
@@ -88,7 +88,7 @@ const HERO_SLIDES: HeroSlide[] = [
     statSubtext: "35 commodity categories, from oilseeds to dried fruit",
     image: hagueExportImg,
     tags: ["B2B Marketplace", "4-Tier Verification"],
-    client: "Hague Brands",
+    client: "Hague Export",
   },
 ];
 

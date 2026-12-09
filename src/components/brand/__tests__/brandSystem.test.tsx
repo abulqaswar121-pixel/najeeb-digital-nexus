@@ -83,12 +83,12 @@ describe("Header brand lockup", () => {
 describe("Ecosystem data invariants", () => {
   it("describes the whole family exactly once", () => {
     expect(SUBSIDIARIES).toHaveLength(7);
-    expect(LIVE_SUBSIDIARY_COUNT).toBe(4);
-    expect(COMING_SUBSIDIARY_COUNT).toBe(3);
+    expect(LIVE_SUBSIDIARY_COUNT).toBe(5);
+    expect(COMING_SUBSIDIARY_COUNT).toBe(2);
   });
 
   it("treats the agency as the current destination", () => {
-    expect(getSubsidiary("agency").domain).toBe("agency.ndh.com.ng");
+    expect(getSubsidiary("agency").domain).toBe("agency.ndhnet.com");
     expect(siblingSubsidiaries().some((s) => s.id === "agency")).toBe(false);
   });
 
@@ -100,7 +100,7 @@ describe("Ecosystem data invariants", () => {
 
   it("points Academy and eStore at their own subdomains", () => {
     expect(getSubsidiary("academy").href).toBe("https://academy.ndh.com.ng");
-    expect(getSubsidiary("estore").href).toBe("https://estore.ndh.com.ng");
+    expect(getSubsidiary("estore").href).toBe("https://shopos.ndhnet.com");
   });
 
   it("throws on an unknown subsidiary rather than rendering a dead link", () => {
@@ -149,7 +149,7 @@ describe("Precision Gateway switcher", () => {
     const items = [...document.querySelectorAll<HTMLAnchorElement>("a.gw-menu-item")];
     const hrefs = items.map((a) => a.getAttribute("href"));
     expect(hrefs).toContain("https://academy.ndh.com.ng");
-    expect(hrefs).toContain("https://estore.ndh.com.ng");
+    expect(hrefs).toContain("https://shopos.ndhnet.com");
     // Every rendered anchor must have a real destination.
     for (const href of hrefs) expect(href).toBeTruthy();
   });

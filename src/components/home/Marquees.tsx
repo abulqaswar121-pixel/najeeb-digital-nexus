@@ -38,18 +38,16 @@ export const ServicesMarquee: React.FC = () => {
   );
 };
 
-/** Real, verifiable NDH client names — never invented partnerships. */
-const CLIENT_NAMES = [
-  "Apex Agri-Capital",
-  "Miftah al-Arabiyyah",
-  "Inheritance of Shadows",
-  "Najeeb Academy",
-  "SchoolDesk",
-  "NDH eStore",
-  "Hague Export",
-  "Markazussalaf",
-  "Taskzone",
-  "Suregrade",
+/** Confirmed live client and ecosystem destinations. */
+const CLIENTS = [
+  { name: "Hague Export", url: "https://export.hague.com" },
+  { name: "Hague Corporation", url: "https://hagueco.com" },
+  { name: "NDH SchoolOS", url: "https://schoolos.ndhnet.app" },
+  { name: "NDH ShopOS", url: "https://shopos.ndhnet.com" },
+  { name: "NDH FarmFund", url: "https://fund.ndhnet.com" },
+  { name: "FMIE Industrial", url: "https://fmie.lovable.app" },
+  { name: "SureGrade", url: "https://suregrade.name.ng" },
+  { name: "Miftah al-Arabiyyah", url: "https://ndhnet.com" },
 ];
 
 /**
@@ -59,7 +57,7 @@ const CLIENT_NAMES = [
  */
 export const ClientsMarquee: React.FC = () => {
   const { t } = useCurrencyLanguage();
-  const names = [...CLIENT_NAMES, ...CLIENT_NAMES];
+  const clients = [...CLIENTS, ...CLIENTS];
 
   return (
     <section aria-label={t("marquee_heading")} className="gw-band gw-band-white gw-band-tight">
@@ -70,14 +68,12 @@ export const ClientsMarquee: React.FC = () => {
       </div>
       <div className="gw-marquee gw-marquee-slow">
         <div className="gw-marquee-track">
-          {names.map((name, i) => (
-            <span key={`${name}-${i}`} className="gw-marquee-item">
+          {clients.map((client, i) => (
+            <a key={`${client.name}-${i}`} href={client.url} target="_blank" rel="noopener noreferrer" className="gw-marquee-item rounded-full border border-border bg-white px-4 py-2 shadow-sm transition hover:border-cyan-500 hover:text-cyan-800">
               <Building2 aria-hidden="true" />
-              <span className="text-foreground/80 font-bold">{name}</span>
-              <span className="gw-marquee-dot" aria-hidden="true">
-                •
-              </span>
-            </span>
+              <span className="text-foreground/80 font-bold">{client.name}</span>
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
           ))}
         </div>
       </div>
