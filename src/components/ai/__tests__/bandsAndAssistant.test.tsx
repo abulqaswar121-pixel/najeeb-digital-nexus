@@ -25,10 +25,10 @@ describe("NDH Agency studio homepage", () => {
       "Custom Websites, Brand Systems, and Full-Stack Software Engineered for Growth.",
     );
     expect(screen.getByText(/production-grade web applications.*worldwide/i)).toBeInTheDocument();
-    expect(screen.getByText("Dedicated Project Manager")).toBeInTheDocument();
-    expect(screen.getByText("Written Scope & Timeline")).toBeInTheDocument();
-    expect(screen.getByText("100% Client Code Ownership")).toBeInTheDocument();
-    expect(screen.getByText("Global Delivery")).toBeInTheDocument();
+    expect(screen.getByText("Dedicated PM")).toBeInTheDocument();
+    expect(screen.getByText("100% Code Ownership")).toBeInTheDocument();
+    expect(screen.getByText("GMT+1 Global Timezone Overlap")).toBeInTheDocument();
+    expect(screen.getByText("Milestone Escrow")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /start a project/i })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /chat on whatsapp/i })).toHaveAttribute(
       "href",
@@ -48,26 +48,28 @@ describe("NDH Agency studio homepage", () => {
     ]) expect(container.textContent).toContain(title);
   });
 
-  it("shows all four live portfolio links", () => {
+  it("shows the selected live production platforms", () => {
     const { container } = renderHome();
     const work = container.querySelector("#selected-work")!;
-    expect(work.querySelectorAll("article")).toHaveLength(4);
+    expect(work.querySelectorAll("article")).toHaveLength(6);
     const liveLinks = [...work.querySelectorAll<HTMLAnchorElement>("a")].map((link) => link.href);
     expect(liveLinks).toEqual([
-      "https://ndhnet.com/",
-      "https://ndhnet.com/",
-      "https://ndhnet.com/",
-      "https://suregrade.name.ng/",
+      "https://export.hague.com/",
+      "https://hagueco.com/",
+      "https://schoolos.ndhnet.app/",
+      "https://shopos.ndhnet.com/",
+      "https://fund.ndhnet.com/",
+      "https://fmie.lovable.app/",
     ]);
   });
 
   it("switches the pricing cards between naira and dollars", () => {
     renderHome();
-    expect(screen.getByText("From ₦150,000")).toBeInTheDocument();
+    expect(screen.getByText("From ₦250,000")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "$ USD" }));
-    expect(screen.getByText("From $150")).toBeInTheDocument();
-    expect(screen.getByText("From $400")).toBeInTheDocument();
-    expect(screen.getByText("From $950+")).toBeInTheDocument();
+    expect(screen.getByText("From $250")).toBeInTheDocument();
+    expect(screen.getByText("From $650")).toBeInTheDocument();
+    expect(screen.getByText("From $1,400+")).toBeInTheDocument();
     expect(screen.getByText("Exact quotes are confirmed in writing before work begins.")).toBeInTheDocument();
   });
 

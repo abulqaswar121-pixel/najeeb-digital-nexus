@@ -6,20 +6,20 @@ import { shareImageMeta } from "@/lib/shareImages";
 
 export const Route = createFileRoute("/")({
   head: () => ({
-    links: [{ rel: "canonical", href: "https://agency.ndh.com.ng/" }],
+    links: [{ rel: "canonical", href: "https://agency.ndhnet.com/" }],
     meta: [
-      { property: "og:url", content: "https://agency.ndh.com.ng/" },
-      { title: "NDH Agency | Digital Products, Brands & Growth Systems" },
+      { property: "og:url", content: "https://agency.ndhnet.com/" },
+      { title: "NDH Agency | Global Web Engineering, Custom Software & Brand Systems" },
       {
         name: "description",
         content:
-          "NDH Agency builds premium software, brand systems, automation, and growth experiences for ambitious organizations.",
+          "NDH Agency designs and engineers high-performance web applications, custom business portals, and brand systems for companies in Nigeria, the UK, US, and worldwide.",
       },
-      { property: "og:title", content: "NDH Agency | Digital Products, Brands & Growth Systems" },
+      { property: "og:title", content: "NDH Agency | Global Web Engineering, Custom Software & Brand Systems" },
       {
         property: "og:description",
         content:
-          "Premium digital delivery with dedicated project leadership and vetted specialist teams.",
+          "Global web engineering, custom software, business portals, and brand systems with dedicated project leadership.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

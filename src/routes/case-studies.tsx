@@ -16,7 +16,7 @@ export const Route = createFileRoute("/case-studies")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      ...shareImageMeta("caseStudies", "NDH Agency case studies — see what we’ve built, featuring SchoolDesk."),
+      ...shareImageMeta("caseStudies", "NDH Agency case studies — see what we’ve built, featuring NDH SchoolOS."),
       { title: "Case Studies | NDH Agency" },
       {
         name: "description",
