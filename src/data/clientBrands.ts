@@ -6,6 +6,7 @@ import farmfundLogo from "@/assets/clients/farmfund.png.asset.json";
 import fmieLogo from "@/assets/clients/fmie.png.asset.json";
 import suregradeLogo from "@/assets/clients/suregrade.png.asset.json";
 import miftahSchoolLogo from "@/assets/clients/miftah-al-arabiyyah-school.jpg.asset.json";
+import selarLogo from "@/assets/clients/ndh-store-selar.png.asset.json";
 import storymintaLogo from "@/assets/clients/storyminta.png.asset.json";
 
 /** Real client projects and their supplied or public brand marks. */
@@ -55,7 +56,7 @@ export const CLIENT_BRANDS = [
     category: "Business and media platform",
     description: "A digital home for business ideas, insights and global opportunities.",
     tags: ["Business", "Media"],
-    url: "https://fmie.lovable.app",
+    url: "https://fmie.uk",
     logo: fmieLogo,
   },
   {
@@ -81,5 +82,13 @@ export const CLIENT_BRANDS = [
     tags: ["Stories", "Cover design"],
     url: "https://storyminta.com",
     logo: storymintaLogo,
+  },
+  {
+    name: "NDH Store on Selar",
+    category: "Digital products and services",
+    description: "Our Selar store for digital resources and services.",
+    tags: ["Digital products", "Services"],
+    url: "https://selar.com/m/njbdigitalhub",
+    logo: selarLogo,
   },
 ] as const;

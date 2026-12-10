@@ -60,7 +60,7 @@ describe("NDH Agency studio homepage", () => {
       "https://schoolos.ndhnet.com/",
       "https://shopos.ndhnet.com/",
       "https://farmfund.ndhnet.com/",
-      "https://fmie.lovable.app/",
+      "https://fmie.uk/",
     ]);
   });
 
@@ -70,6 +70,7 @@ describe("NDH Agency studio homepage", () => {
     const restoredBrands = [
       ["Miftah al-Arabiyyah", "https://agency.ndhnet.com/case-studies"],
       ["StoryMinta", "https://storyminta.com"],
+      ["NDH Store on Selar", "https://selar.com/m/njbdigitalhub"],
     ] as const;
 
     for (const [name, url] of restoredBrands) {

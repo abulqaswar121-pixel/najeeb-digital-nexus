@@ -1,8 +1,13 @@
 # Current work
 
+- [x] Correct confirmed case study destinations, including FMIE and Academy redirects.
+- [ ] Restore Miftah's Google Drive link: absent from available chat history, repository history and saved project records; needs the original link.
+- [x] Add NDH Store on Selar with its real store logo to the moving client bar.
+- [x] Give each case study its own relevant cover and verify cards and details on phone and desktop.
+
 - [x] Restore Miftah al-Arabiyyah with the uploaded school logo.
 - [x] Restore StoryMinta with its real online logo.
-- [ ] Make the client logo bar move faster and verify the homepage on phone and desktop.
+- [x] Verify the faster 32-second client logo bar and restored logos on phone and desktop.
 
 - [x] Shorten the homepage: remove repeated guarantees, portfolio and final sales banner.
 - [x] Restore the four-step process and ₦150k / ₦400k / ₦950k starting prices.

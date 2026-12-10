@@ -32,3 +32,5 @@
   `npm run build` must pass before pushing; CI runs the same pipeline.
 
 - **Page identity metadata.** Keep canonical and `og:url` on leaf content routes only, each pointing to its own public URL, because root canonical links are inherited without deduplication.
+
+- **Case study source.** Keep case study project links and cover assets in the browser-safe caseStudyProjects data module; cards and details share it so destinations and images cannot drift.
